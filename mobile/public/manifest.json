@@ -1,0 +1,17 @@
+{
+  "name": "NoteFlow Mobile",
+  "short_name": "NoteFlow",
+  "description": "Lightweight offline-first notes synced to your Tailscale server",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -4,3 +4,6 @@ src-tauri/target/
 .cargo-target/
 .DS_Store
 *.log
+mobile/notes/
+mobile/node_modules/
+.env

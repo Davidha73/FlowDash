@@ -1,0 +1,45 @@
+name: noteflow-mobile
+services:
+  noteflow-mobile:
+    image: node:20-alpine
+    container_name: noteflow-mobile
+    working_dir: /app
+    command: ["node", "server.js"]
+    restart: unless-stopped
+    ports:
+      - "3457:3457"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3457"
+      NOTES_DIR: "/notes"
+    volumes:
+      - /mnt/NoteFlow_Mobile:/app
+      - /media/devmon/sda1-usb-Samsung_PSSD_T7_/Network_Share/personal/david/documents/Notes:/notes
+    x-casaos:
+      envs:
+        - container: NOTES_DIR
+          description:
+            en_us: Notes folder path
+      ports:
+        - container: "3457"
+          description:
+            en_us: WebUI HTTP port
+      volumes:
+        - container: /app
+          description:
+            en_us: App source directory
+        - container: /notes
+          description:
+            en_us: Notes directory
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: noteflow-mobile
+  title:
+    en_us: NoteFlow Mobile
+  tagline:
+    en_us: Offline-first PWA notes backed by your server folder
+  port_map: "3457"
+  index: /
+  scheme: http

@@ -1,0 +1,12 @@
+{
+  "name": "noteflow-mobile",
+  "version": "1.0.0",
+  "description": "Lightweight offline-first PWA notes app backed by a local folder over Tailscale",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

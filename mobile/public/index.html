@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NoteFlow" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>NoteFlow Mobile</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-512.png" />
+  <link rel="icon" type="image/png" href="icons/icon-512.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button type="button" class="btn-icon" id="menuBtn" aria-label="Open menu"><span class="material-symbols-outlined">arrow_back_ios</span></button>
+        <button type="button" class="btn-icon is-hidden" id="backBtn" aria-label="Back to notes"><span class="material-symbols-outlined">arrow_back_ios</span></button>
+      </div>
+      <div class="top-bar-right">
+        <button type="button" class="btn-icon" id="settingsBtn" aria-label="Settings"><span class="material-symbols-outlined">more_vert</span></button>
+        <button type="button" class="btn-icon is-hidden" id="editorUndoBtn" aria-label="Undo"><span class="material-symbols-outlined">undo</span></button>
+        <div class="card-menu-wrap is-hidden" id="editorMenuWrap">
+          <button type="button" class="btn-icon" id="editorMenuBtn" aria-label="Note options"><span class="material-symbols-outlined">more_vert</span></button>
+          <div class="card-menu-popover is-hidden" id="editorMenuPopover" role="menu">
+            <button type="button" class="card-menu-item" id="pinToggleBtn" role="menuitem"><span class="material-symbols-outlined">push_pin</span><span id="pinToggleLabel">Pin Note</span></button>
+            <button type="button" class="card-menu-item is-danger" id="deleteNoteBtn" role="menuitem"><span class="material-symbols-outlined">delete</span><span>Delete Note</span></button>
+          </div>
+        </div>
+        <button type="button" class="btn-icon is-hidden" id="editorDoneBtn" aria-label="Done editing"><span class="material-symbols-outlined">check</span></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="drawer-backdrop is-hidden" id="drawerBackdrop"></div>
+      <aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Notebooks and tags">
+        <div class="drawer-header">
+          <span class="drawer-title">Browse</span>
+          <button type="button" class="btn-icon" id="closeDrawerBtn" aria-label="Close menu"><span class="material-symbols-outlined">chevron_right</span></button>
+        </div>
+        <div class="drawer-body" id="drawerBody"></div>
+      </aside>
+
+      <section class="home-view" id="homeView">
+        <div class="home-controls">
+          <div class="tag-filter-bar" id="tagFilterBar"></div>
+        </div>
+
+        <div class="notes-scroll">
+          <div class="home-page-header">
+            <h1 class="home-page-title" id="homePageTitle">All Notes</h1>
+            <p class="home-page-count" id="homePageCount"></p>
+          </div>
+
+          <div class="grid-section is-hidden" id="pinnedSection">
+            <h2 class="section-heading">Pinned</h2>
+            <div class="cards-grid" id="pinnedGrid"></div>
+          </div>
+
+          <div class="grid-section" id="notesSection">
+            <h2 class="section-heading is-hidden" id="otherHeading">Notes</h2>
+            <div class="cards-grid" id="notesGrid"></div>
+          </div>
+
+          <p class="empty-state is-hidden" id="emptyState">No notes yet. Tap + New to create one.</p>
+        </div>
+
+        <div class="home-bottom-bar">
+          <input type="search" id="searchInput" class="search-input" placeholder="Search" autocomplete="off" />
+          <button type="button" class="btn-primary btn-new-note" id="newNoteBtn" aria-label="New note"><span class="material-symbols-outlined">edit_square</span></button>
+        </div>
+      </section>
+
+      <section class="editor-view is-hidden" id="editorView">
+        <div class="conflict-banner is-hidden" id="conflictBanner">
+          <span>Server version is newer.</span>
+          <div class="conflict-actions">
+            <button type="button" class="btn-secondary" id="keepMineBtn">Keep Mine</button>
+            <button type="button" class="btn-secondary" id="takeServerBtn">Load Server</button>
+          </div>
+        </div>
+
+        <div class="editor-timestamp" id="editorTimestamp"></div>
+
+        <div class="editor-header">
+          <input type="text" id="noteTitleInput" class="note-title-input" placeholder="Note title" autocomplete="off" />
+        </div>
+
+        <div class="editor-meta-bar" id="editorMetaBar">
+          <div class="tags-editor" id="tagsEditor">
+            <div class="tags-pills" id="editorTagsList"></div>
+            <input type="text" id="tagAddInput" class="tag-add-input" placeholder="+ Add tag" autocomplete="off" />
+          </div>
+          <div class="editor-notebook-wrap">
+            <span class="material-symbols-outlined pill-icon" aria-hidden="true">book</span>
+            <input type="text" id="notebookInput" class="notebook-input" placeholder="Notebook" autocomplete="off" />
+          </div>
+        </div>
+
+        <div id="richEditor" class="rich-editor" contenteditable="true" data-placeholder="Capture quick thoughts, checklists, to-dos..."></div>
+        <textarea id="plainEditor" class="plain-editor is-hidden" placeholder="Write your note..."></textarea>
+
+        <input type="file" id="editorImageInput" accept="image/*" class="is-hidden" />
+        <div class="format-toolbar-wrap" id="formatToolbarWrap">
+          <div class="format-toolbar" id="formatToolbar">
+            <button type="button" class="tool-btn" data-cmd="formatBlock" data-val="H1" aria-label="Heading 1"><span class="material-symbols-outlined">format_h1</span></button>
+            <button type="button" class="tool-btn" data-cmd="formatBlock" data-val="H2" aria-label="Heading 2"><span class="material-symbols-outlined">format_h2</span></button>
+            <button type="button" class="tool-btn" data-cmd="formatBlock" data-val="P" aria-label="Body text"><span class="material-symbols-outlined">notes</span></button>
+            <span class="tool-sep" aria-hidden="true"></span>
+            <button type="button" class="tool-btn" data-cmd="bold" aria-label="Bold"><span class="material-symbols-outlined">format_bold</span></button>
+            <button type="button" class="tool-btn" data-cmd="italic" aria-label="Italic"><span class="material-symbols-outlined">format_italic</span></button>
+            <button type="button" class="tool-btn" data-cmd="underline" aria-label="Underline"><span class="material-symbols-outlined">format_underlined</span></button>
+            <button type="button" class="tool-btn" data-cmd="strikeThrough" aria-label="Strikethrough"><span class="material-symbols-outlined">strikethrough_s</span></button>
+            <span class="tool-sep" aria-hidden="true"></span>
+            <button type="button" class="tool-btn" data-cmd="checklist" aria-label="Checklist"><span class="material-symbols-outlined">check_box</span></button>
+            <button type="button" class="tool-btn" data-cmd="todo" aria-label="To-Do"><span class="material-symbols-outlined">task_alt</span></button>
+            <button type="button" class="tool-btn" data-cmd="insertUnorderedList" aria-label="Bulleted list"><span class="material-symbols-outlined">format_list_bulleted</span></button>
+            <button type="button" class="tool-btn" data-cmd="insertOrderedList" aria-label="Numbered list"><span class="material-symbols-outlined">format_list_numbered</span></button>
+            <span class="tool-sep" aria-hidden="true"></span>
+            <button type="button" class="tool-btn" data-cmd="formatBlock" data-val="BLOCKQUOTE" aria-label="Quote"><span class="material-symbols-outlined">format_quote</span></button>
+            <button type="button" class="tool-btn" data-cmd="justifyLeft" aria-label="Align left"><span class="material-symbols-outlined">format_align_left</span></button>
+            <button type="button" class="tool-btn" data-cmd="justifyCenter" aria-label="Align center"><span class="material-symbols-outlined">format_align_center</span></button>
+            <button type="button" class="tool-btn" data-cmd="justifyRight" aria-label="Align right"><span class="material-symbols-outlined">format_align_right</span></button>
+            <span class="tool-sep" aria-hidden="true"></span>
+            <button type="button" class="tool-btn" data-cmd="table" aria-label="Insert table"><span class="material-symbols-outlined">table</span></button>
+            <button type="button" class="tool-btn" data-cmd="image" aria-label="Attach image"><span class="material-symbols-outlined">image</span></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="settings-dialog" id="settingsDialog">
+    <form method="dialog" class="settings-form" id="settingsForm">
+      <div class="dialog-header">
+        <h2>Settings</h2>
+      </div>
+
+      <div class="field-group">
+        <span class="field-title">Appearance</span>
+        <div class="theme-segmented" id="themeSegmented" role="radiogroup" aria-label="Theme">
+          <button type="button" class="theme-seg-btn" data-theme-choice="system" role="radio" aria-checked="false">System</button>
+          <button type="button" class="theme-seg-btn" data-theme-choice="dark" role="radio" aria-checked="false">Dark</button>
+          <button type="button" class="theme-seg-btn" data-theme-choice="light" role="radio" aria-checked="false">Light</button>
+        </div>
+      </div>
+
+      <label class="field-group" for="tokenInput">
+        <span class="field-title">Bearer Token <span class="field-optional">(optional)</span></span>
+        <div class="token-input-wrap">
+          <input type="password" id="tokenInput" class="field-input token-field" placeholder="Leave blank if not set" autocomplete="off" />
+          <button type="button" class="token-vis-btn" id="toggleTokenVisBtn" aria-label="Show token"><span class="material-symbols-outlined">visibility</span></button>
+        </div>
+      </label>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary dialog-pill-btn" id="closeSettingsBtn">Cancel</button>
+        <button type="submit" class="btn-primary dialog-pill-btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="settings-dialog confirm-dialog" id="confirmDeleteDialog">
+    <form method="dialog" class="settings-form" id="confirmDeleteForm">
+      <h2 id="confirmDeleteTitle">Delete Note?</h2>
+      <p class="confirm-message" id="confirmDeleteMessage">Are you sure you want to delete this note?</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary dialog-pill-btn" id="cancelDeleteBtn">Cancel</button>
+        <button type="submit" class="btn-danger-solid dialog-pill-btn" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="settings-dialog" id="newNotebookDialog">
+    <form method="dialog" class="settings-form" id="newNotebookForm">
+      <div class="dialog-header">
+        <h2 id="newNotebookTitle">New Notebook</h2>
+      </div>
+      <label class="field-group" for="newNotebookNameInput">
+        <span class="field-title">Notebook Name</span>
+        <input type="text" id="newNotebookNameInput" class="field-input token-field" placeholder="e.g. Work, Personal" autocomplete="off" required />
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary dialog-pill-btn" id="cancelNewNotebookBtn">Cancel</button>
+        <button type="submit" class="btn-primary dialog-pill-btn" id="submitNewNotebookBtn">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="settings-dialog" id="unlockNoteDialog">
+    <form method="dialog" class="settings-form" id="unlockNoteForm">
+      <div class="dialog-header">
+        <h2 id="unlockNoteTitle">Unlock Note</h2>
+      </div>
+      <p class="confirm-message" id="unlockNoteDesc">Enter the notebook password to view this note.</p>
+      <label class="field-group" for="unlockNotePassword">
+        <span class="field-title">Password</span>
+        <input type="password" id="unlockNotePassword" class="field-input token-field" placeholder="Enter password" autocomplete="off" required />
+      </label>
+      <p class="lock-error is-hidden" id="unlockNoteError"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary dialog-pill-btn" id="cancelUnlockNoteBtn">Cancel</button>
+        <button type="submit" class="btn-primary dialog-pill-btn" id="submitUnlockNoteBtn">Unlock</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="settings-dialog" id="notebookLockDialog">
+    <form method="dialog" class="settings-form" id="notebookLockForm">
+      <div class="dialog-header">
+        <h2 id="notebookLockTitle">Lock Notebook</h2>
+      </div>
+      <p class="confirm-message" id="notebookLockDesc">Set a password to encrypt notes in this notebook.</p>
+      <label class="field-group" for="notebookLockPassword" id="notebookLockPassWrap">
+        <span class="field-title">Password</span>
+        <input type="password" id="notebookLockPassword" class="field-input token-field" placeholder="Enter password" autocomplete="off" />
+      </label>
+      <label class="field-group" for="notebookLockConfirm" id="notebookLockConfirmWrap">
+        <span class="field-title">Confirm Password</span>
+        <input type="password" id="notebookLockConfirm" class="field-input token-field" placeholder="Confirm password" autocomplete="off" />
+      </label>
+      <p class="lock-error is-hidden" id="notebookLockError"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary dialog-pill-btn" id="cancelNotebookLockBtn">Cancel</button>
+        <button type="submit" class="btn-primary dialog-pill-btn" id="submitNotebookLockBtn">Lock</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
