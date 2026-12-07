@@ -42,7 +42,7 @@ fn check_grammar_sync(app: &tauri::AppHandle, text: String) -> Vec<GrammarIssue>
             let line_chars: Vec<char> = line.chars().collect();
 
             for lint in linter.lint(&document) {
-                if issues.len() >= 40 {
+                if issues.len() >= 250 {
                     return issues;
                 }
                 if matches!(lint.lint_kind, LintKind::Readability) {

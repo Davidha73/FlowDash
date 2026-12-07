@@ -3,17 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FlowDash</title>
-    <link rel="stylesheet" href="./styles/theme.css" />
-    <link rel="stylesheet" href="./styles/flowdash.css" />
+    <title>FlowSuite</title>
+    <link rel="stylesheet" href="./shared/theme.css" />
+    <link rel="stylesheet" href="./shared/settingsModal.css" />
+    <link rel="stylesheet" href="./shared/contextMenu.css" />
+    <link rel="stylesheet" href="./shell/shell.css" />
+    <link rel="stylesheet" href="./apps/wordflow/styles/editor.css" />
+    <link rel="stylesheet" href="./apps/wordflow/styles/print.css" />
+    <link rel="stylesheet" href="./apps/noteflow/styles/noteflow.css" />
+    <link rel="stylesheet" href="./apps/boardflow/styles/editor.css" />
+    <link rel="stylesheet" href="./apps/taskflow/styles/taskflow.css" />
   </head>
   <body>
+    <div class="flow-host">
+      <section id="view-dashboard" class="flow-view app-dashboard is-active" data-view="dashboard">
     <div class="app-shell">
       <header class="top-bar" role="banner">
         <div class="menu-row">
           <div class="brand">
-            <span class="brand-mark" aria-hidden="true">F</span>
-            <span class="brand-name">FlowDash</span>
+            <img class="brand-mark" src="./assets/icons/flowsuite.png" alt="" aria-hidden="true" />
+            <span class="brand-name">FlowSuite</span>
             <button
               type="button"
               class="btn-more-dots"
@@ -50,7 +59,7 @@
                   <i data-lucide="arrow-up-right" class="lucide-xs"></i>
                 </button>
                 <div class="app-card-top">
-                  <span class="brand-mark app-card-mark" aria-hidden="true">W</span>
+                  <img class="brand-mark app-card-mark" src="./assets/icons/wordflow.png" alt="" aria-hidden="true" />
                   <div class="app-card-meta">
                     <div class="app-card-title-row">
                       <h2 class="app-card-title">WordFlow</h2>
@@ -76,7 +85,7 @@
                   <i data-lucide="arrow-up-right" class="lucide-xs"></i>
                 </button>
                 <div class="app-card-top">
-                  <span class="brand-mark app-card-mark" aria-hidden="true">B</span>
+                  <img class="brand-mark app-card-mark" src="./assets/icons/boardflow.png" alt="" aria-hidden="true" />
                   <div class="app-card-meta">
                     <div class="app-card-title-row">
                       <h2 class="app-card-title">BoardFlow</h2>
@@ -102,7 +111,7 @@
                   <i data-lucide="arrow-up-right" class="lucide-xs"></i>
                 </button>
                 <div class="app-card-top">
-                  <span class="brand-mark app-card-mark" aria-hidden="true">N</span>
+                  <img class="brand-mark app-card-mark" src="./assets/icons/noteflow.png" alt="" aria-hidden="true" />
                   <div class="app-card-meta">
                     <div class="app-card-title-row">
                       <h2 class="app-card-title">NoteFlow</h2>
@@ -122,11 +131,36 @@
                   </div>
                 </div>
               </div>
+
+              <div class="app-card" data-app="taskflow" role="button" tabindex="0" aria-pressed="false">
+                <button type="button" class="app-card-switch-btn" data-app-switch="taskflow" title="Switch to TaskFlow" aria-label="Switch to TaskFlow">
+                  <i data-lucide="arrow-up-right" class="lucide-xs"></i>
+                </button>
+                <div class="app-card-top">
+                  <img class="brand-mark app-card-mark" src="./assets/icons/taskflow.svg" alt="" aria-hidden="true" />
+                  <div class="app-card-meta">
+                    <div class="app-card-title-row">
+                      <h2 class="app-card-title">TaskFlow</h2>
+                      <div class="app-card-menu-wrap">
+                        <button type="button" class="app-card-menu-btn" data-app-menu="taskflow" title="TaskFlow options" aria-label="TaskFlow options" aria-haspopup="menu" aria-expanded="false">
+                          <i data-lucide="ellipsis-vertical" class="lucide-xs"></i>
+                        </button>
+                        <div class="app-card-menu-popover" role="menu">
+                          <button type="button" class="app-card-menu-item" id="btn-quit-taskflow" role="menuitem" disabled>
+                            <i data-lucide="power" class="lucide-xs"></i>
+                            <span>Close App</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="app-card-desc">Projects, Kanban boards, checklists &amp; calendar</p>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="upcoming-strip" aria-label="Planned Flow Suite Apps">
               <span class="upcoming-label">Coming to Suite:</span>
-              <span class="upcoming-pill"><i data-lucide="check-square" class="lucide-xs"></i> TaskFlow</span>
               <span class="upcoming-pill"><i data-lucide="box" class="lucide-xs"></i> CADFlow</span>
             </div>
           </section>
@@ -154,6 +188,9 @@
           </section>
         </div>
       </main>
+
+      <img class="dash-christmas-tree dash-christmas-tree-light" src="./assets/Christmas%20Tree1.jpeg" alt="" aria-hidden="true" />
+      <img class="dash-christmas-tree dash-christmas-tree-dark" src="./assets/Christmas%20Tree%202.jpeg" alt="" aria-hidden="true" />
 
       <footer class="status-bar" role="contentinfo">
         <div class="status-left">
@@ -190,6 +227,19 @@
             <option value="wordflow">WordFlow</option>
             <option value="boardflow">BoardFlow</option>
           </select>
+        </div>
+        <div class="settings-section-header">Christmas Animations</div>
+        <div class="settings-row">
+          <label class="settings-label" for="settings-christmas-snow">Snow Animation</label>
+          <input type="checkbox" class="settings-switch" id="settings-christmas-snow" checked />
+        </div>
+        <div class="settings-row">
+          <label class="settings-label" for="settings-christmas-blizzard">Blizzard Animation</label>
+          <input type="checkbox" class="settings-switch" id="settings-christmas-blizzard" checked />
+        </div>
+        <div class="settings-row">
+          <span class="settings-label">Test Blizzard</span>
+          <button type="button" class="settings-action-btn" id="btn-trigger-blizzard">Trigger Blizzard</button>
         </div>
       </div>
       <div class="settings-drawer-footer">
@@ -230,6 +280,98 @@
         <button type="button" class="settings-footer-btn is-primary" id="btn-done-all-recents">Done</button>
       </div>
     </section>
+
+    <div class="dict-modal-backdrop" id="template-rename-modal-backdrop" aria-hidden="true"></div>
+    <section class="template-action-modal" id="template-rename-modal" role="dialog" aria-modal="true" aria-label="Rename Template" aria-hidden="true">
+      <div class="dict-modal-header">
+        <span class="settings-drawer-title">Rename Template</span>
+        <button type="button" class="btn-close-settings" id="btn-close-template-rename" title="Close" aria-label="Close">
+          <i data-lucide="x" class="lucide-sm"></i>
+        </button>
+      </div>
+      <div class="template-action-modal-body">
+        <label class="settings-label" for="template-rename-input">Template name</label>
+        <input type="text" id="template-rename-input" class="template-action-input" placeholder="Enter template name" />
+        <label class="settings-label" for="template-rename-desc-input">Description</label>
+        <input type="text" id="template-rename-desc-input" class="template-action-input" placeholder="Enter template description" />
+      </div>
+      <div class="dict-modal-footer">
+        <button type="button" class="settings-footer-btn" id="btn-cancel-template-rename">Cancel</button>
+        <button type="button" class="settings-footer-btn is-primary" id="btn-confirm-template-rename">Rename</button>
+      </div>
+    </section>
+
+    <div class="dict-modal-backdrop" id="template-delete-modal-backdrop" aria-hidden="true"></div>
+    <section class="template-action-modal" id="template-delete-modal" role="dialog" aria-modal="true" aria-label="Delete Template" aria-hidden="true">
+      <div class="dict-modal-header">
+        <span class="settings-drawer-title">Delete Template</span>
+        <button type="button" class="btn-close-settings" id="btn-close-template-delete" title="Close" aria-label="Close">
+          <i data-lucide="x" class="lucide-sm"></i>
+        </button>
+      </div>
+      <div class="template-action-modal-body">
+        <p class="template-delete-msg" id="template-delete-modal-message">Delete this template?</p>
+      </div>
+      <div class="dict-modal-footer">
+        <button type="button" class="settings-footer-btn" id="btn-cancel-template-delete">Cancel</button>
+        <button type="button" class="settings-footer-btn is-danger" id="btn-confirm-template-delete">Delete</button>
+      </div>
+    </section>
+
+    <div class="dict-modal-backdrop" id="recent-delete-modal-backdrop" aria-hidden="true"></div>
+    <section class="template-action-modal" id="recent-delete-modal" role="dialog" aria-modal="true" aria-label="Remove Recent Item" aria-hidden="true">
+      <div class="dict-modal-header">
+        <span class="settings-drawer-title">Remove Recent Item</span>
+        <button type="button" class="btn-close-settings" id="btn-close-recent-delete" title="Close" aria-label="Close">
+          <i data-lucide="x" class="lucide-sm"></i>
+        </button>
+      </div>
+      <div class="template-action-modal-body">
+        <p class="template-delete-msg" id="recent-delete-modal-message">Remove this item from Recent Work?</p>
+      </div>
+      <div class="dict-modal-footer">
+        <button type="button" class="settings-footer-btn" id="btn-cancel-recent-delete">Cancel</button>
+        <button type="button" class="settings-footer-btn is-danger" id="btn-confirm-recent-delete">Delete</button>
+      </div>
+    </section>
+      </section>
+
+      <section id="view-wordflow" class="flow-view app-word" data-view="wordflow" hidden></section>
+      <section id="view-noteflow" class="flow-view app-notes" data-view="noteflow" hidden></section>
+      <section id="view-boardflow" class="flow-view app-whiteboard" data-view="boardflow" hidden></section>
+      <section id="view-taskflow" class="flow-view app-tasks" data-view="taskflow" hidden></section>
+
+      <nav class="flow-app-switcher" id="flow-app-switcher" aria-label="Open apps switcher" hidden>
+        <button type="button" class="flow-switcher-dash-btn" id="flow-switcher-dashboard" title="Back to Dashboard" aria-label="Back to Dashboard">
+          <i data-lucide="layout-dashboard" class="lucide-xs"></i>
+        </button>
+        <span class="flow-switcher-divider" aria-hidden="true"></span>
+        <div class="flow-switcher-list" id="flow-switcher-list"></div>
+        <span class="flow-switcher-divider" aria-hidden="true"></span>
+        <button type="button" class="flow-switcher-palette-btn" id="flow-switcher-palette" title="Quick Switcher (Ctrl+K)" aria-label="Open Quick Switcher">
+          <i data-lucide="search" class="lucide-xs"></i>
+          <span class="flow-switcher-kbd">Ctrl+K</span>
+        </button>
+        <button type="button" class="flow-switcher-collapse-btn" id="flow-switcher-collapse" title="Collapse app bar" aria-label="Collapse app bar" aria-expanded="true">
+          <i data-lucide="chevron-right" class="lucide-xs"></i>
+        </button>
+      </nav>
+
+      <div class="flow-qs-backdrop" id="flow-quick-switcher-backdrop" aria-hidden="true"></div>
+      <section class="flow-qs-modal" id="flow-quick-switcher" role="dialog" aria-modal="true" aria-label="Quick App Switcher" aria-hidden="true">
+        <div class="flow-qs-search-row">
+          <i data-lucide="search" class="lucide-sm flow-qs-search-icon"></i>
+          <input type="text" id="flow-quick-switcher-input" class="flow-qs-input" placeholder="Switch to open app or launch..." autocomplete="off" />
+          <span class="flow-qs-hint">Esc</span>
+        </div>
+        <div class="flow-qs-results" id="flow-quick-switcher-results" role="listbox"></div>
+        <div class="flow-qs-footer">
+          <span>↑↓ Navigate</span>
+          <span>↵ Switch</span>
+          <span>Esc Close</span>
+        </div>
+      </section>
+    </div>
 
     <div class="flow-toast" id="flow-toast" role="status" aria-live="polite"></div>
 

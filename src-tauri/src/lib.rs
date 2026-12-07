@@ -5,8 +5,12 @@ use std::process::Command;
 use serde::{Deserialize, Serialize};
 use tauri::Manager;
 
+mod flow_launch;
 mod grammar;
+mod notes_io;
 mod spellcheck;
+mod system_ops;
+mod tasks_io;
 
 #[derive(Deserialize)]
 struct WindowSettings {
@@ -27,6 +31,7 @@ struct RunningFlowApps {
     wordflow: bool,
     boardflow: bool,
     noteflow: bool,
+    taskflow: bool,
 }
 
 fn install_settings_dir() -> Option<PathBuf> {
@@ -65,21 +70,30 @@ fn resolve_settings_read_path(app: &tauri::AppHandle) -> Option<PathBuf> {
 
 fn restore_window_from_settings(app: &tauri::App, window: &tauri::WebviewWindow) -> bool {
     let Some(settings_path) = resolve_settings_read_path(app.handle()) else {
-        return false;
+        return true;
     };
     let Ok(raw) = fs::read_to_string(settings_path) else {
-        return false;
+        return true;
     };
     let Ok(settings) = serde_json::from_str::<AppSettings>(&raw) else {
-        return false;
+        return true;
     };
     let Some(win) = settings.window else {
-        return false;
+        return true;
     };
 
     if let (Some(w), Some(h)) = (win.width, win.height) {
         if w >= 400 && h >= 300 {
-            let _ = window.set_size(tauri::PhysicalSize::new(w, h));
+            let (clamped_w, clamped_h) = window
+                .current_monitor()
+                .ok()
+                .flatten()
+                .map(|m| {
+                    let s = m.size();
+                    (w.min(s.width.saturating_sub(32).max(400)), h.min(s.height.saturating_sub(48).max(300)))
+                })
+                .unwrap_or((w, h));
+            let _ = window.set_size(tauri::PhysicalSize::new(clamped_w, clamped_h));
         }
     }
     let mut positioned = false;
@@ -107,7 +121,7 @@ fn restore_window_from_settings(app: &tauri::App, window: &tauri::WebviewWindow)
     if !positioned {
         let _ = window.center();
     }
-    win.maximized.unwrap_or(false)
+    win.maximized.unwrap_or(true)
 }
 
 fn flow_suite_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
@@ -126,6 +140,7 @@ fn app_names(target: &str) -> Result<(&'static str, &'static str, &'static str),
         "wordflow" => Ok(("WordFlow", "wordflow", "com.wordflow.app")),
         "boardflow" => Ok(("BoardFlow", "boardflow", "com.boardflow.app")),
         "noteflow" => Ok(("NoteFlow", "noteflow", "com.noteflow.app")),
+        "taskflow" => Ok(("TaskFlow", "taskflow", "com.taskflow.app")),
         _ => Err("Unsupported Flow Suite target app.".to_string()),
     }
 }
@@ -167,6 +182,7 @@ fn get_running_flow_apps() -> RunningFlowApps {
         wordflow: is_process_running("wordflow") || is_process_running("WordFlow"),
         boardflow: is_process_running("boardflow") || is_process_running("BoardFlow"),
         noteflow: is_process_running("noteflow") || is_process_running("NoteFlow"),
+        taskflow: is_process_running("taskflow") || is_process_running("TaskFlow"),
     }
 }
 
@@ -186,23 +202,7 @@ fn launch_flow_app(
         }
     }
 
-    #[cfg(target_os = "macos")]
-    {
-        let script = format!(
-            "tell application \"System Events\"\n\
-             set procs to (every process whose name is \"{app_name}\" or name is \"{bin_name}\")\n\
-             if (count of procs) > 0 then\n\
-               set frontmost of item 1 of procs to true\n\
-             else\n\
-               do shell script \"open -a \\\"{app_name}\\\"\"\n\
-             end if\n\
-             end tell"
-        );
-        Command::new("osascript")
-            .args(["-e", &script])
-            .spawn()
-            .map_err(|err| format!("Failed to launch {app_name}: {err}"))?;
-    }
+    flow_launch::focus_or_launch_app(app_name, bin_name, app_name)?;
 
     Ok(())
 }
@@ -356,17 +356,7 @@ fn read_settings_file(app: tauri::AppHandle) -> Result<String, String> {
 }
 
 fn resolve_noteflow_notes_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    if let Some(settings_path) = find_sibling_settings(app, "NoteFlow", "com.noteflow.app") {
-        if let Some(settings) = read_json_value(&settings_path) {
-            if let Some(custom) = settings.get("notesDir").and_then(|v| v.as_str()) {
-                let trimmed = custom.trim();
-                if !trimmed.is_empty() {
-                    return Ok(PathBuf::from(trimmed));
-                }
-            }
-        }
-    }
-    Ok(flow_suite_dir(app)?.join("NoteFlow").join("notes"))
+    notes_io::resolve_notes_dir(app)
 }
 
 fn sanitize_note_id(id: &str) -> Result<String, String> {
@@ -381,55 +371,45 @@ fn sanitize_note_id(id: &str) -> Result<String, String> {
 }
 
 #[tauri::command]
-fn list_noteflow_notes(app: tauri::AppHandle) -> Result<Vec<String>, String> {
-    let dir = resolve_noteflow_notes_dir(&app)?;
-    if !dir.exists() {
-        return Ok(Vec::new());
-    }
-    let mut notes = Vec::new();
-    let entries = fs::read_dir(&dir).map_err(|e| e.to_string())?;
-    for entry in entries.flatten() {
-        let path = entry.path();
-        if path.extension().and_then(|e| e.to_str()) == Some("json") {
-            if let Ok(raw) = fs::read_to_string(&path) {
-                notes.push(raw);
-            }
-        }
-    }
-    Ok(notes)
+async fn list_noteflow_notes(app: tauri::AppHandle) -> Result<Vec<String>, String> {
+    notes_io::list_notes(app).await
 }
 
 #[tauri::command]
-fn update_noteflow_reminder(
+async fn update_noteflow_reminder(
     app: tauri::AppHandle,
     id: String,
     reminder_at: Option<String>,
     reminder_fired_for: Option<String>,
 ) -> Result<(), String> {
-    let clean_id = sanitize_note_id(&id)?;
-    let dir = resolve_noteflow_notes_dir(&app)?;
-    let path = dir.join(format!("{clean_id}.json"));
-    if !path.exists() {
-        return Ok(());
-    }
-    let raw = fs::read_to_string(&path).map_err(|e| e.to_string())?;
-    let mut val: serde_json::Value = serde_json::from_str(&raw).map_err(|e| e.to_string())?;
-    if let Some(obj) = val.as_object_mut() {
-        obj.insert(
-            "reminderAt".to_string(),
-            reminder_at
-                .map(serde_json::Value::String)
-                .unwrap_or(serde_json::Value::Null),
-        );
-        obj.insert(
-            "reminderFiredFor".to_string(),
-            reminder_fired_for
-                .map(serde_json::Value::String)
-                .unwrap_or(serde_json::Value::Null),
-        );
-    }
-    let serialized = serde_json::to_string_pretty(&val).map_err(|e| e.to_string())?;
-    fs::write(path, serialized).map_err(|e| e.to_string())
+    tauri::async_runtime::spawn_blocking(move || {
+        let clean_id = sanitize_note_id(&id)?;
+        let dir = resolve_noteflow_notes_dir(&app)?;
+        let path = dir.join(format!("{clean_id}.json"));
+        if !path.exists() {
+            return Ok(());
+        }
+        let raw = fs::read_to_string(&path).map_err(|e| e.to_string())?;
+        let mut val: serde_json::Value = serde_json::from_str(&raw).map_err(|e| e.to_string())?;
+        if let Some(obj) = val.as_object_mut() {
+            obj.insert(
+                "reminderAt".to_string(),
+                reminder_at
+                    .map(serde_json::Value::String)
+                    .unwrap_or(serde_json::Value::Null),
+            );
+            obj.insert(
+                "reminderFiredFor".to_string(),
+                reminder_fired_for
+                    .map(serde_json::Value::String)
+                    .unwrap_or(serde_json::Value::Null),
+            );
+        }
+        let serialized = serde_json::to_string_pretty(&val).map_err(|e| e.to_string())?;
+        fs::write(path, serialized).map_err(|e| e.to_string())
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 #[cfg(target_os = "macos")]
@@ -525,29 +505,58 @@ fn write_settings_file(app: tauri::AppHandle, contents: String) -> Result<(), St
         .map_err(|err| format!("Failed to write settings.json: {err}"))
 }
 
+struct SplashMaximizeState(std::sync::atomic::AtomicBool);
+
+fn reveal_main_and_close_splash(app: &tauri::AppHandle) {
+    if let Some(splash) = app.get_webview_window("splashscreen") {
+        let _ = splash.close();
+    }
+    if let Some(window) = app.get_webview_window("main") {
+        if window.is_minimized().unwrap_or(false) {
+            let _ = window.unminimize();
+        }
+        let _ = window.show();
+        let should_maximize = app
+            .try_state::<SplashMaximizeState>()
+            .map(|state| state.0.swap(false, std::sync::atomic::Ordering::SeqCst))
+            .unwrap_or(false);
+        if should_maximize {
+            let _ = window.maximize();
+        }
+        let _ = window.set_focus();
+    }
+}
+
+#[tauri::command]
+fn close_splashscreen(app: tauri::AppHandle) {
+    reveal_main_and_close_splash(&app);
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .manage(SplashMaximizeState(std::sync::atomic::AtomicBool::new(false)))
         .setup(|app| {
             if let Some(window) = app.get_webview_window("main") {
-                let blank_icon = tauri::image::Image::new_owned(vec![0, 0, 0, 0], 1, 1);
-                let _ = window.set_icon(blank_icon);
-                if window.is_minimized().unwrap_or(false) {
-                    let _ = window.unminimize();
-                }
                 let should_maximize = restore_window_from_settings(app, &window);
-                let _ = window.show();
-                if should_maximize {
-                    let _ = window.maximize();
+                if let Some(state) = app.try_state::<SplashMaximizeState>() {
+                    state.0.store(should_maximize, std::sync::atomic::Ordering::SeqCst);
                 }
-                let _ = window.set_focus();
             }
+            let app_handle = app.handle().clone();
+            std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_secs(6));
+                if app_handle.get_webview_window("splashscreen").is_some() {
+                    reveal_main_and_close_splash(&app_handle);
+                }
+            });
             Ok(())
         })
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .invoke_handler(tauri::generate_handler![
             show_in_explorer,
+            close_splashscreen,
             read_settings_file,
             write_settings_file,
             get_running_flow_apps,
@@ -557,6 +566,27 @@ pub fn run() {
             list_noteflow_notes,
             update_noteflow_reminder,
             send_system_notification,
+            notes_io::get_notes_dir,
+            notes_io::get_notes_assets_dir,
+            notes_io::save_note_asset,
+            notes_io::open_note_asset,
+            notes_io::list_notes,
+            notes_io::save_note,
+            notes_io::delete_note,
+            notes_io::read_notebooks_meta,
+            notes_io::write_notebooks_meta,
+            notes_io::read_suite_recents,
+            tasks_io::get_tasks_dir,
+            tasks_io::get_tasks_assets_dir,
+            tasks_io::list_task_projects,
+            tasks_io::save_task_project,
+            tasks_io::delete_task_project,
+            tasks_io::save_task_asset,
+            tasks_io::open_task_asset,
+            tasks_io::delete_task_asset,
+            system_ops::get_system_fonts,
+            system_ops::open_external_url,
+            system_ops::print_document,
             spellcheck::check_word_spelling,
             spellcheck::add_word_to_dictionary,
             spellcheck::get_custom_dictionary,

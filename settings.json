@@ -1,11 +1,254 @@
 {
   "theme": "system",
   "defaultFilter": "all",
+  "snowEnabled": true,
+  "blizzardEnabled": true,
+  "defaultZoom": 100,
+  "zoom": 100,
+  "autoSaveInterval": 0,
+  "spellcheckEnabled": true,
+  "grammarEnabled": true,
+  "pageLayout": "a4",
+  "gridEnabled": true,
+  "snapToGrid": true,
+  "gridSize": 24,
+  "minimapEnabled": true,
+  "alignGuidesEnabled": true,
+  "notesDir": "Z:\\personal\\david\\documents\\Notes",
+  "tasksDir": "Z:\\personal\\david\\documents\\Tasks",
+  "taskCompactCards": false,
+  "taskShowTags": true,
+  "taskShowPreviews": true,
+  "fontSize": "medium",
+  "recentDocuments": [
+    {
+      "name": "Welcome to NoteFlow",
+      "path": "noteflow://note_1795560097388_835iy",
+      "lastOpened": 1795729803371
+    },
+    {
+      "name": "Thursday 26 Nov",
+      "path": "noteflow://note_1795729694908_xqykb",
+      "lastOpened": 1795729701467
+    },
+    {
+      "name": "FlowSuite",
+      "path": "noteflow://note_1795637046117_aftyj",
+      "lastOpened": 1795729491121
+    }
+  ],
+  "customTemplates": [],
+  "wordRecentDocuments": [
+    {
+      "mode": "md",
+      "modifiedAt": "2026-10-25T15:25:15.996Z",
+      "name": "USER.md",
+      "openedAt": "2026-11-25T12:38:32.353Z",
+      "path": "C:\\Users\\david\\Documents\\Files\\USER.md",
+      "size": 4092
+    },
+    {
+      "mode": "txt",
+      "modifiedAt": "2026-09-16T11:35:06.000Z",
+      "name": "Office Junior.txt",
+      "openedAt": "2026-11-22T17:28:51.912Z",
+      "path": "/Users/davidharries/Library/CloudStorage/GoogleDrive-davidha73@googlemail.com/My Drive/Office Junior.txt",
+      "size": 3096
+    },
+    {
+      "mode": "html",
+      "modifiedAt": "2026-03-20T09:29:21.000Z",
+      "name": "Cycle7.html",
+      "openedAt": "2026-11-21T18:58:57.244Z",
+      "path": "/Users/davidharries/Library/CloudStorage/GoogleDrive-davidha73@googlemail.com/My Drive/Cycle7.html",
+      "size": 37059
+    }
+  ],
+  "boardRecentDocuments": [],
+  "wordCustomTemplates": [
+    {
+      "content": "",
+      "createdAt": "2026-11-21T18:51:35.335Z",
+      "desc": "A template I created.",
+      "html": "<h1 data-custom-style=\"style-1795280242239\"><span style=\"font-size: 24pt;\"><font color=\"#00a3d7\"><u>Heading</u></font></span></h1><div><br></div><div>Body</div><div><br></div><div><i>Signature</i></div>",
+      "icon": "file-text",
+      "id": "tpl-1795287095335-o89bj",
+      "isCustom": true,
+      "mode": "docx",
+      "title": "Dave Template"
+    }
+  ],
+  "boardCustomTemplates": [],
   "window": {
-    "width": 2642,
-    "height": 1872,
-    "x": 1154,
-    "y": 224,
-    "maximized": false
-  }
+    "width": 958,
+    "height": 1048,
+    "x": 2233,
+    "y": 134,
+    "maximized": true
+  },
+  "lastSeenVersion": "0.1.0",
+  "defaultFont": "Arial",
+  "defaultFontSize": "12pt",
+  "defaultLineSpacing": "1.15",
+  "defaultPageMargins": "1",
+  "defaultMode": "docx",
+  "pageSize": "A4",
+  "pageOrientation": "portrait",
+  "measurementUnit": "mm",
+  "tabsEnabled": false,
+  "recoveryDraft": {
+    "mode": "docx",
+    "content": "<p><strong>Your Name</strong><br>123 Street Address<br>City, Postcode</p><p>Date</p><p><strong>Recipient Name</strong><br>Company or Organisation<br>Address</p><p>Dear [Name],</p><p>Write the body of your letter here.</p><p>Sincerely,</p><p>Your Name</p>",
+    "filePath": null,
+    "savedAt": 1796655430599
+  },
+  "inspectorOpen": true,
+  "wordToolbarLayout": {
+    "wf-edit": {
+      "mode": "top",
+      "order": 17
+    },
+    "wf-font": {
+      "mode": "top",
+      "order": 0
+    },
+    "wf-style": {
+      "mode": "top",
+      "order": 1
+    },
+    "wf-align": {
+      "mode": "top",
+      "order": 2
+    },
+    "wf-layout": {
+      "mode": "top",
+      "order": 3
+    },
+    "wf-lists": {
+      "mode": "top",
+      "order": 4
+    },
+    "wf-insert": {
+      "mode": "left",
+      "order": 0
+    },
+    "wf-table": {
+      "mode": "top",
+      "order": 5
+    },
+    "wf-arrange": {
+      "mode": "top",
+      "order": 18
+    },
+    "wf-md-headings": {
+      "mode": "top",
+      "order": 6
+    },
+    "wf-md-style": {
+      "mode": "top",
+      "order": 7
+    },
+    "wf-md-blocks": {
+      "mode": "top",
+      "order": 8
+    },
+    "wf-md-insert": {
+      "mode": "top",
+      "order": 9
+    },
+    "wf-html-tags": {
+      "mode": "top",
+      "order": 10
+    },
+    "wf-html-style": {
+      "mode": "top",
+      "order": 11
+    },
+    "wf-html-blocks": {
+      "mode": "top",
+      "order": 12
+    },
+    "wf-html-insert": {
+      "mode": "top",
+      "order": 13
+    },
+    "wf-txt-case": {
+      "mode": "top",
+      "order": 14
+    },
+    "wf-txt-indent": {
+      "mode": "top",
+      "order": 15
+    },
+    "wf-txt-tools": {
+      "mode": "top",
+      "order": 16
+    }
+  },
+  "notebooks": [
+    "Journal",
+    "Projects",
+    "Private",
+    "FlowSuite"
+  ],
+  "noteRecentDocuments": [
+    {
+      "name": "FlowSuite",
+      "path": "noteflow://note_1795811181699_dezc3",
+      "lastOpened": 1795813295801
+    },
+    {
+      "name": "Copy of FlowSuite",
+      "path": "noteflow://note_1795813279862_50bq2",
+      "lastOpened": 1795813279862
+    },
+    {
+      "name": "Copy of Linked Note",
+      "path": "noteflow://note_1795813241891_zzj62",
+      "lastOpened": 1795813267420
+    },
+    {
+      "name": "Linked Note",
+      "path": "noteflow://note_1795812233319_n84nc",
+      "lastOpened": 1795813220502
+    },
+    {
+      "name": "Welcome to NoteFlow",
+      "path": "noteflow://note_1795560097388_835iy",
+      "lastOpened": 1795812665192
+    }
+  ],
+  "inspectorLayout": {
+    "mode": "floating",
+    "dock": "right",
+    "x": 1210,
+    "y": 216.9791717529297
+  },
+  "sidebarOpen": true,
+  "showNoteLinkLines": true,
+  "boardToolbarLayout": {
+    "bf-edit": {
+      "mode": "top",
+      "order": 0
+    },
+    "bf-insert": {
+      "mode": "top",
+      "order": 1
+    },
+    "bf-arrange": {
+      "mode": "top",
+      "order": 2
+    }
+  },
+  "toolbarHidden": [],
+  "lockedNotebooks": {
+    "Private": {
+      "salt": "/gH+jxM02KNRwzcoQKqTIw==",
+      "verifier": {
+        "iv": "THruD70MdzVvEaV1",
+        "ct": "Qc6oJkfDbi/XSJAUmv3sQcaL0H+uOj0+kgq7z90MKrgPmYrNYXcKg12OmuY="
+      }
+    }
+  },
+  "notebooksUpdatedAt": 1796254764189
 }

@@ -1,0 +1,7064 @@
+.app-whiteboard *, .app-whiteboard *::before, .app-whiteboard *::after {
+  box-sizing: border-box;
+}
+
+
+
+
+.app-whiteboard .app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+
+/* Top Bar & Toolbars */
+.app-whiteboard .top-bar {
+  background-color: var(--chrome-bg);
+  border-bottom: 1px solid var(--chrome-border);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+
+.app-whiteboard .menu-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .brand {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+
+.app-whiteboard .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background-color: #7c3aed;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+
+.app-whiteboard .file-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+
+.app-whiteboard .btn-action {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+
+.app-whiteboard .btn-action:hover:not(:disabled) {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .btn-action:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+
+.app-whiteboard .app-shell[data-has-document="false"] .document-container, .app-whiteboard .app-shell[data-has-document="false"] .format-toolbar, .app-whiteboard .app-shell[data-has-document="false"] .dock-side, .app-whiteboard .app-shell[data-has-document="false"] .toolbar-group.is-floating, .app-whiteboard .app-shell[data-has-document="false"] .mode-switch, .app-whiteboard .app-shell[data-has-document="false"] .doc-pill-mode-wrap, .app-whiteboard .app-shell[data-has-document="false"] #btn-inspector-toggle, .app-whiteboard .app-shell[data-has-document="false"] .format-warning-banner, .app-whiteboard .app-shell[data-has-document="false"] .doc-tab-bar, .app-whiteboard .app-shell[data-tabs-enabled="false"] .doc-tab-bar {
+  display: none;
+}
+
+
+/* Centered Document Pill Header */
+.app-whiteboard .doc-pill {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  border-radius: 999px;
+  padding: 0.15rem;
+  gap: 0.15rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+
+.app-whiteboard .doc-pill-menu-wrap, .app-whiteboard .doc-pill-mode-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+
+.app-whiteboard .doc-pill-trigger {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  max-width: 240px;
+  transition: background-color 0.14s ease;
+}
+
+
+.app-whiteboard .doc-pill-trigger:hover, .app-whiteboard .doc-pill-trigger[aria-expanded="true"] {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .doc-pill-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.app-whiteboard .doc-pill-dirty {
+  display: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+
+.app-whiteboard .doc-pill-dirty.is-dirty {
+  display: inline-block;
+}
+
+
+.app-whiteboard .doc-pill-mode-badge {
+  appearance: none;
+  border: none;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-muted);
+  border: 1px solid var(--chrome-border);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+
+.app-whiteboard .doc-pill-mode-badge:hover, .app-whiteboard .doc-pill-mode-badge[aria-expanded="true"] {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
+.app-whiteboard .doc-pill-popover, .app-whiteboard .doc-pill-mode-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 75;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  box-shadow: var(--paper-shadow);
+  padding: 0.35rem;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+
+.app-whiteboard .doc-pill-popover {
+  min-width: 215px;
+}
+
+
+.app-whiteboard .doc-pill-mode-popover {
+  min-width: 175px;
+}
+
+
+.app-whiteboard .doc-pill-popover.is-open, .app-whiteboard .doc-pill-mode-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .doc-pill-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  transition: background-color 0.12s ease;
+}
+
+
+.app-whiteboard .doc-pill-item:hover:not(:disabled) {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .doc-pill-item:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+
+.app-whiteboard .doc-pill-shortcut {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .doc-pill-subchevron {
+  margin-left: auto;
+}
+
+
+.app-whiteboard .doc-pill-divider {
+  height: 1px;
+  background-color: var(--chrome-border);
+  margin: 0.2rem 0.35rem;
+}
+
+
+.app-whiteboard .doc-pill-popover .convert-menu-wrap {
+  width: 100%;
+}
+
+
+.app-whiteboard .doc-pill-popover .convert-popover {
+  top: 0;
+  left: calc(100% + 6px);
+}
+
+
+.app-whiteboard .header-right-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+
+.app-whiteboard .header-right-actions .mode-switch {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  border-radius: 999px;
+  padding: 0.15rem;
+  gap: 0.1rem;
+}
+
+
+.app-whiteboard .header-right-actions .mode-btn {
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+}
+
+
+.app-whiteboard .header-right-actions .mode-btn.is-active {
+  font-weight: 500;
+}
+
+
+.app-whiteboard .btn-header-icon {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--chrome-muted);
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+
+.app-whiteboard .btn-header-icon:hover:not(:disabled) {
+  background-color: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .btn-header-icon.is-active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
+.app-whiteboard .doc-tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 1rem 0;
+  background-color: var(--ui-bg);
+  border-top: 1px solid var(--chrome-border);
+  overflow-x: auto;
+}
+
+
+.app-whiteboard .doc-tabs-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+
+.app-whiteboard .doc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background-color: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  padding: 0.2rem 0.35rem 0.2rem 0.6rem;
+  max-width: 210px;
+}
+
+
+.app-whiteboard .doc-tab.is-active {
+  background-color: var(--chrome-bg);
+  border-color: var(--chrome-border);
+  font-weight: 600;
+}
+
+
+.app-whiteboard .doc-tab-label {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.78rem;
+  font-weight: inherit;
+  cursor: pointer;
+  padding: 0.1rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.app-whiteboard .doc-tab-close, .app-whiteboard .doc-tab-add {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  font-size: 0.9rem;
+  line-height: 1;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+
+.app-whiteboard .doc-tab-close:hover, .app-whiteboard .doc-tab-add:hover {
+  background-color: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .recent-docs-view {
+  display: none;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+
+.app-whiteboard .app-shell[data-has-document="false"] .recent-docs-view {
+  display: flex;
+}
+
+
+.app-whiteboard .recent-docs-card {
+  width: 100%;
+  max-width: 680px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+
+.app-whiteboard .recent-docs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.app-whiteboard .recent-docs-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .recent-docs-clear-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0.25rem 0.45rem;
+  border-radius: 5px;
+}
+
+
+.app-whiteboard .recent-docs-clear-btn:hover {
+  background-color: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .recent-docs-empty {
+  margin: 0.5rem 0;
+  font-size: 0.88rem;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .recent-docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+
+.app-whiteboard .recent-doc-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+
+.app-whiteboard .recent-doc-row:hover {
+  background-color: var(--chrome-hover);
+  border-color: var(--chrome-border);
+}
+
+
+.app-whiteboard .recent-doc-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.5rem 0.55rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+
+.app-whiteboard .recent-doc-menu-wrap {
+  position: relative;
+  flex-shrink: 0;
+  padding-right: 0.3rem;
+}
+
+
+.app-whiteboard .recent-doc-menu-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .recent-doc-menu-btn:hover {
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .recent-doc-menu-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0.3rem;
+  z-index: 60;
+  min-width: 218px;
+  padding: 0.3rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+}
+
+
+.app-whiteboard .recent-doc-menu-popover.is-open {
+  display: block;
+}
+
+
+.app-whiteboard .recent-doc-menu-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+
+.app-whiteboard .recent-doc-menu-item:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .recent-doc-menu-divider {
+  height: 1px;
+  background-color: var(--chrome-border);
+  margin: 0.25rem 0.2rem;
+}
+
+
+.app-whiteboard .recent-doc-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+
+.app-whiteboard .recent-doc-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.app-whiteboard .recent-doc-path {
+  font-size: 0.75rem;
+  color: var(--chrome-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.app-whiteboard .recent-doc-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+
+.app-whiteboard .recent-doc-mode {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--chrome-text);
+  background-color: var(--chrome-hover);
+  border: 1px solid var(--chrome-border);
+  border-radius: 4px;
+  padding: 0.12rem 0.4rem;
+}
+
+
+.app-whiteboard .recent-doc-size, .app-whiteboard .recent-doc-date {
+  font-size: 0.75rem;
+  color: var(--chrome-muted);
+  flex-shrink: 0;
+}
+
+
+.app-whiteboard .recent-docs-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .recent-templates-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+
+.app-whiteboard .recent-templates-heading {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .recent-templates-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+
+.app-whiteboard .recent-templates-more-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.45rem;
+}
+
+
+.app-whiteboard .recent-templates-more-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--accent, #2563eb);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.2rem 0.4rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .recent-templates-more-btn:hover {
+  background-color: var(--chrome-hover);
+  text-decoration: underline;
+}
+
+
+@media (max-width: 640px) {
+
+  .app-whiteboard .recent-templates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+
+}
+
+
+.app-whiteboard .recent-template-card {
+  position: relative;
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  padding: 0.45rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .recent-template-delete {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--chrome-border);
+  background-color: var(--chrome-bg);
+  color: var(--chrome-muted);
+  font-size: 0.85rem;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.12s ease, color 0.12s ease;
+}
+
+
+.app-whiteboard .recent-template-card:hover .recent-template-delete, .app-whiteboard .recent-template-delete:focus-visible {
+  opacity: 1;
+}
+
+
+.app-whiteboard .recent-template-delete:hover {
+  color: #dc2626;
+}
+
+
+.app-whiteboard .recent-template-pre {
+  margin: 0;
+  font-family: inherit;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+
+.app-whiteboard .recent-template-card:hover {
+  background-color: var(--chrome-hover);
+  border-color: var(--accent);
+}
+
+
+.app-whiteboard .recent-template-thumb {
+  position: relative;
+  height: 112px;
+  border: 1px solid var(--chrome-border);
+  border-radius: 5px;
+  background-color: var(--paper-bg);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+
+.app-whiteboard .recent-template-thumb.is-blank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .recent-template-preview-doc {
+  width: 340px;
+  padding: 18px 20px;
+  transform: scale(0.36);
+  transform-origin: top left;
+  color: var(--paper-text);
+  font-family: var(--doc-font, Georgia, serif);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+
+.app-whiteboard .recent-template-preview-doc h1 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+
+.app-whiteboard .recent-template-preview-doc h2 {
+  font-size: 13px;
+  margin: 8px 0 4px;
+}
+
+
+.app-whiteboard .recent-template-preview-doc p {
+  margin: 0 0 6px;
+}
+
+
+.app-whiteboard .recent-template-preview-doc ul {
+  margin: 0 0 6px;
+  padding-left: 16px;
+}
+
+
+.app-whiteboard .recent-template-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+
+.app-whiteboard .recent-template-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+
+.app-whiteboard .recent-template-desc {
+  font-size: 0.72rem;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .recent-docs-action-btn {
+  appearance: none;
+  border: 1px solid var(--chrome-border);
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.42rem 0.85rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .recent-docs-action-btn:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .recent-docs-action-btn.is-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+
+.app-whiteboard .recent-new-split {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+}
+
+
+.app-whiteboard .recent-new-split-main {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+
+.app-whiteboard .recent-new-split-toggle {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.42rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.app-whiteboard .recent-new-popover {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  min-width: 170px;
+  padding: 0.3rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  background-color: var(--chrome-bg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  z-index: 40;
+}
+
+
+.app-whiteboard .recent-new-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .recent-new-menu-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+  text-align: left;
+  padding: 0.4rem 0.55rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .recent-new-menu-item:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .mode-switch {
+  display: inline-flex;
+  background-color: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+
+.app-whiteboard .mode-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.32rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+
+.app-whiteboard .mode-btn.is-active {
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+
+.app-whiteboard .format-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.4rem 1rem;
+  background-color: var(--chrome-surface);
+}
+
+
+.app-whiteboard .app-shell:not([data-mode="docx"]) .toolbar-group[data-rich-only="true"], .app-whiteboard .app-shell:not([data-mode="docx"]) .toolbar-divider:not([data-md-only="true"]):not([data-html-only="true"]):not([data-txt-only="true"]), .app-whiteboard .app-shell:not([data-mode="md"]) .toolbar-group[data-md-only="true"], .app-whiteboard .app-shell:not([data-mode="md"]) .toolbar-divider[data-md-only="true"], .app-whiteboard .app-shell:not([data-mode="html"]) .toolbar-group[data-html-only="true"], .app-whiteboard .app-shell:not([data-mode="html"]) .toolbar-divider[data-html-only="true"], .app-whiteboard .app-shell:not([data-mode="txt"]) .toolbar-group[data-txt-only="true"], .app-whiteboard .app-shell:not([data-mode="txt"]) .toolbar-divider[data-txt-only="true"] {
+  display: none;
+}
+
+
+.app-whiteboard .workspace-row {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+
+.app-whiteboard .dock-side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  padding: 0.4rem 0.25rem;
+  background-color: var(--chrome-surface);
+  overflow: visible;
+  flex-shrink: 0;
+  z-index: 45;
+}
+
+
+.app-whiteboard .dock-side:empty {
+  display: none;
+}
+
+
+.app-whiteboard .dock-left {
+  border-right: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .dock-right {
+  border-left: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .dock-zone.is-drop-target {
+  display: flex;
+  min-width: 56px;
+  min-height: 44px;
+  background-color: rgba(59, 130, 246, 0.12);
+  outline: 2px dashed var(--accent, #2563eb);
+  outline-offset: -2px;
+}
+
+
+.app-whiteboard .toolbar-grip {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 0.15rem 0.2rem;
+  border-radius: 4px;
+  cursor: grab;
+  user-select: none;
+}
+
+
+.app-whiteboard .toolbar-grip:hover {
+  background-color: var(--chrome-surface-hover, rgba(128, 128, 128, 0.14));
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .toolbar-grip:active {
+  cursor: grabbing;
+}
+
+
+.app-whiteboard .toolbar-group.is-vertical {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.25rem 0.2rem 0.25rem 1.05rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  background-color: var(--chrome-bg);
+}
+
+
+.app-whiteboard .dock-right .toolbar-group.is-vertical {
+  padding: 0.25rem 1.05rem 0.25rem 0.2rem;
+}
+
+
+.app-whiteboard .toolbar-group.is-vertical .toolbar-grip {
+  transform: rotate(90deg);
+  padding: 0.05rem 0.2rem;
+  margin-bottom: 0.05rem;
+}
+
+
+.app-whiteboard .toolbar-group.is-vertical .fmt-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  justify-content: center;
+}
+
+
+.app-whiteboard .toolbar-group.is-vertical .fmt-btn > span:not(.color-picker-btn), .app-whiteboard .toolbar-group.is-vertical .fmt-btn > .lucide-chevron-down, .app-whiteboard .toolbar-group.is-vertical .fmt-btn > [data-lucide="chevron-down"] {
+  display: none;
+}
+
+
+.app-whiteboard .dock-left .toolbar-group.is-vertical .table-popover, .app-whiteboard .dock-left .toolbar-group.is-vertical .shapes-popover, .app-whiteboard .dock-left .toolbar-group.is-vertical .link-popover, .app-whiteboard .dock-left .toolbar-group.is-vertical .page-menu-popover, .app-whiteboard .dock-left .toolbar-group.is-vertical .styles-popover, .app-whiteboard .dock-left .toolbar-group.is-vertical .color-popover {
+  top: 0;
+  left: calc(100% + 6px);
+  right: auto;
+}
+
+
+.app-whiteboard .dock-right .toolbar-group.is-vertical .table-popover, .app-whiteboard .dock-right .toolbar-group.is-vertical .shapes-popover, .app-whiteboard .dock-right .toolbar-group.is-vertical .link-popover, .app-whiteboard .dock-right .toolbar-group.is-vertical .page-menu-popover, .app-whiteboard .dock-right .toolbar-group.is-vertical .styles-popover, .app-whiteboard .dock-right .toolbar-group.is-vertical .color-popover {
+  top: 0;
+  right: calc(100% + 6px);
+  left: auto;
+}
+
+
+.app-whiteboard .toolbar-group.is-vertical[data-title]::after {
+  left: 0.15rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+}
+
+
+.app-whiteboard .dock-right .toolbar-group.is-vertical[data-title]::after {
+  left: auto;
+  right: 0.15rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+}
+
+
+.app-whiteboard .toolbar-group.is-vertical .fmt-select {
+  max-width: 72px;
+  font-size: 0.72rem;
+  padding: 0 0.25rem;
+}
+
+
+.app-whiteboard .toolbar-group.is-floating {
+  position: fixed;
+  z-index: 110;
+  padding: 1.05rem 0.45rem 0.35rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+}
+
+
+.app-whiteboard .toolbar-group.is-dragging {
+  opacity: 0.92;
+  cursor: grabbing;
+}
+
+
+.app-whiteboard .is-dragging-toolbar, .app-whiteboard .is-dragging-toolbar * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+
+.app-whiteboard .toolbar-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+
+.app-whiteboard .toolbar-group.is-toolbar-hidden {
+  display: none !important;
+}
+
+
+.app-whiteboard .toolbar-context-menu {
+  position: fixed;
+  z-index: 140;
+  min-width: 176px;
+  padding: 0.35rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  display: none;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+
+.app-whiteboard .toolbar-context-menu.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .toolbar-context-title {
+  padding: 0.25rem 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .toolbar-context-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  color: var(--chrome-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+
+.app-whiteboard .toolbar-context-item:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .toolbar-context-item input[type="checkbox"] {
+  accent-color: var(--accent, #2563eb);
+  cursor: pointer;
+}
+
+
+.app-whiteboard .toolbar-context-divider {
+  height: 1px;
+  margin: 0.25rem 0.2rem;
+  background-color: var(--chrome-border);
+}
+
+
+.app-whiteboard .toolbar-context-action {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--accent, #2563eb);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: left;
+  padding: 0.32rem 0.45rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .toolbar-context-action:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .toolbar-group[data-toolbar-id] {
+  cursor: grab;
+}
+
+
+.app-whiteboard .toolbar-group[data-title] {
+  padding-top: 0.9rem;
+}
+
+
+.app-whiteboard .toolbar-group[data-title]::after {
+  content: attr(data-title);
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 0 0.15rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--chrome-muted);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+
+.app-whiteboard .toolbar-divider, .app-whiteboard .toolbar-divider.is-orphaned-divider {
+  display: none;
+}
+
+
+.app-whiteboard #word-editor.is-format-painter {
+  cursor: copy;
+}
+
+
+.app-whiteboard .format-toolbar > .toolbar-group:not(:first-child) {
+  border-left: 1px solid var(--chrome-border);
+  padding-left: 0.45rem;
+  margin-left: 0.15rem;
+}
+
+
+.app-whiteboard .toolbar-drop-indicator {
+  width: 3px;
+  height: 30px;
+  border-radius: 2px;
+  background-color: var(--accent, #2563eb);
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+
+.app-whiteboard .dock-side .toolbar-drop-indicator {
+  width: 100%;
+  height: 3px;
+}
+
+
+.app-whiteboard .fmt-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 0.45rem;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transition: background-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
+}
+
+
+.app-whiteboard .fmt-btn:hover:not(:disabled) {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .fmt-btn.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+
+.app-whiteboard .fmt-btn:disabled, .app-whiteboard .fmt-select:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+
+.app-whiteboard .fmt-select {
+  height: 28px;
+  max-width: 170px;
+  padding: 0 0.45rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 5px;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+
+.app-whiteboard .fmt-select:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+
+.app-whiteboard .fmt-select-compact {
+  max-width: 84px;
+}
+
+
+.app-whiteboard .color-picker-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+
+.app-whiteboard .color-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  padding: 0;
+}
+
+
+.app-whiteboard .color-picker-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  pointer-events: none;
+}
+
+
+.app-whiteboard .color-letter {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .color-indicator {
+  width: 16px;
+  height: 3px;
+  border-radius: 1px;
+  margin-top: 2px;
+  background-color: var(--active-text-color, #1a1a1a);
+}
+
+
+.app-whiteboard .highlight-indicator {
+  width: 16px;
+  height: 3px;
+  border-radius: 1px;
+  margin-top: 2px;
+  background-color: var(--active-highlight-color, #FEF08A);
+}
+
+
+.app-whiteboard .color-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: 296px;
+  padding: 0.6rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+}
+
+
+.app-whiteboard .color-popover.is-open {
+  display: block;
+}
+
+
+.app-whiteboard .color-auto-row {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.4rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .color-auto-row:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .color-auto-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background-color: #1a1a1a;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+}
+
+
+.app-whiteboard .color-section-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--chrome-muted);
+  margin-bottom: 0.35rem;
+  padding-left: 0.15rem;
+}
+
+
+.app-whiteboard .color-swatches-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 5px;
+  margin-bottom: 0.5rem;
+}
+
+
+.app-whiteboard .color-swatch {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s ease;
+}
+
+
+.app-whiteboard .color-swatch:hover {
+  transform: scale(1.12);
+}
+
+
+.app-whiteboard .color-custom-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.5rem;
+  border-top: 1px solid var(--chrome-border);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--chrome-text);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .color-custom-row:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .color-input-hidden {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+
+/* Table Insert Popover & Contextual Mini-Toolbar */
+.app-whiteboard .table-insert-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+
+.app-whiteboard .table-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: 156px;
+  padding: 0.6rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+
+.app-whiteboard .table-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .table-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .table-popover-row input {
+  width: 56px;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 4px;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.78rem;
+}
+
+
+.app-whiteboard .btn-insert-confirm {
+  appearance: none;
+  border: none;
+  border-radius: 5px;
+  padding: 0.35rem 0.5rem;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .btn-insert-confirm:hover {
+  background-color: var(--accent-hover);
+}
+
+
+.app-whiteboard .table-mini-toolbar {
+  display: none;
+  position: absolute;
+  z-index: 40;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.4rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  box-shadow: var(--paper-shadow);
+}
+
+
+.app-whiteboard .table-mini-toolbar.is-visible {
+  display: flex;
+}
+
+
+.app-whiteboard .mini-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+
+.app-whiteboard .mini-btn:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .mini-btn-danger:hover {
+  color: #dc2626;
+}
+
+
+/* Inline SVG Drawing Block */
+.app-whiteboard .svg-diagram-block {
+  position: relative;
+  margin: 1rem 0;
+  border: 1px dashed var(--paper-border);
+  border-radius: 6px;
+  background-color: #fafafa;
+  padding: 0.5rem;
+  outline: none;
+  user-select: none;
+}
+
+
+.app-whiteboard .svg-diagram-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.45rem;
+  border-bottom: 1px solid var(--paper-border);
+}
+
+
+.app-whiteboard .svg-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+
+.app-whiteboard .svg-tool-btn {
+  appearance: none;
+  border: 1px solid var(--chrome-border);
+  background-color: #ffffff;
+  color: #1f2937;
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.18rem 0.45rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .svg-tool-btn.is-active {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+
+.app-whiteboard .svg-color-dot {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+
+.app-whiteboard .svg-color-dot.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+
+.app-whiteboard .svg-delete-btn {
+  appearance: none;
+  border: 1px solid #fecaca;
+  background-color: #fef2f2;
+  color: #dc2626;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.18rem 0.45rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .svg-canvas {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: 260px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 4px;
+  cursor: crosshair;
+}
+
+
+.app-whiteboard .svg-canvas[data-tool="select"] {
+  cursor: default;
+}
+
+
+.app-whiteboard .svg-canvas .is-selected {
+  outline: 1px dashed var(--accent);
+  filter: drop-shadow(0 0 2px rgba(37, 99, 235, 0.45));
+}
+
+
+.app-whiteboard .svg-label-input {
+  position: absolute;
+  z-index: 20;
+  width: 120px;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  background-color: #ffffff;
+  color: #18181b;
+  outline: none;
+}
+
+
+.app-whiteboard .fmt-bold {
+  font-weight: 700;
+}
+
+
+.app-whiteboard .fmt-italic {
+  font-style: italic;
+}
+
+
+.app-whiteboard .fmt-underline {
+  text-decoration: underline;
+}
+
+
+.app-whiteboard .fmt-strike {
+  text-decoration: line-through;
+}
+
+
+/* Safeguard Warning Banner */
+.app-whiteboard .format-warning-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 1rem;
+  background-color: var(--warn-bg);
+  border-bottom: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+
+.app-whiteboard .format-warning-banner.is-visible {
+  display: flex;
+}
+
+
+.app-whiteboard .format-warning-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+
+.app-whiteboard .btn-undo-switch {
+  appearance: none;
+  border: 1px solid var(--warn-border);
+  background-color: transparent;
+  color: var(--warn-text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .btn-undo-switch:hover {
+  background-color: rgba(128, 128, 128, 0.12);
+}
+
+
+.app-whiteboard .btn-dismiss-warning {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--warn-text);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+/* Workspace & Paper Canvas */
+.app-whiteboard .workspace {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 1.5rem 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+
+.app-whiteboard .drop-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: var(--drop-backdrop);
+  backdrop-filter: blur(2px);
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+
+.app-whiteboard .workspace.is-drag-over .drop-overlay {
+  display: flex;
+}
+
+
+.app-whiteboard .drop-overlay-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.75rem 2.5rem;
+  border-radius: 12px;
+  border: 2px dashed var(--accent);
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  box-shadow: var(--paper-shadow);
+}
+
+
+.app-whiteboard .drop-overlay-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+
+.app-whiteboard .drop-overlay-subtitle {
+  font-size: 0.82rem;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .document-container {
+  position: relative;
+  width: 100%;
+  max-width: var(--page-width, 794px);
+  zoom: var(--doc-zoom, 1);
+}
+
+
+@keyframes tab-page-enter {
+  from {
+    opacity: 0.35;
+    transform: translateX(var(--tab-slide-from, 32px));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+.app-whiteboard .document-container.is-tab-switching {
+  animation: tab-page-enter 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* Word-Style Page Shapes */
+.app-whiteboard .shapes-insert-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+
+.app-whiteboard .shapes-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: 148px;
+  padding: 0.3rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+
+.app-whiteboard .shapes-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .shape-menu-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+  text-align: left;
+  padding: 0.35rem 0.55rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .shape-menu-item:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .page-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+
+.app-whiteboard .page-menu-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  min-width: 184px;
+  padding: 0.3rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+
+.app-whiteboard .page-menu-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .page-menu-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+  text-align: left;
+  padding: 0.35rem 0.55rem;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+
+.app-whiteboard .page-menu-item:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .styles-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+
+.app-whiteboard .styles-toggle-btn {
+  width: auto;
+  min-width: 108px;
+  padding: 0 0.5rem;
+  gap: 0.35rem;
+  justify-content: space-between;
+}
+
+
+.app-whiteboard .styles-toggle-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.app-whiteboard .styles-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  min-width: 210px;
+  padding: 0.35rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+
+.app-whiteboard .styles-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .style-preview-item {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-family: var(--active-style-font, "Georgia", serif);
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: block;
+}
+
+
+.app-whiteboard .style-preview-item:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .style-preview-item.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+
+.app-whiteboard .style-preview-p {
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+
+.app-whiteboard .style-preview-h1 {
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+
+.app-whiteboard .style-preview-h2 {
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+
+.app-whiteboard .style-preview-h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+
+.app-whiteboard .styles-custom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+
+.app-whiteboard .styles-custom-list:empty {
+  display: none;
+}
+
+
+.app-whiteboard .style-preview-item.is-custom-style {
+  font-family: var(--custom-style-font, var(--active-style-font, "Georgia", serif));
+  font-size: min(var(--custom-style-size, 12pt), 1.35rem);
+  color: var(--custom-style-color, var(--chrome-text));
+  font-weight: var(--custom-style-weight, 400);
+  font-style: var(--custom-style-italic, normal);
+  text-decoration: var(--custom-style-decoration, none);
+  line-height: 1.3;
+}
+
+
+.app-whiteboard .styles-popover-divider {
+  height: 1px;
+  background-color: var(--chrome-border);
+  margin: 0.2rem 0;
+}
+
+
+.app-whiteboard .styles-editor-trigger {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: left;
+  padding: 0.38rem 0.6rem;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+
+.app-whiteboard .styles-editor-trigger:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .doc-page-break {
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  user-select: none;
+}
+
+
+.app-whiteboard .page-shapes-behind-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+
+.app-whiteboard .page-shapes-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+
+.app-whiteboard .workspace:not([data-mode="docx"]) .page-breaks-layer, .app-whiteboard .workspace:not([data-mode="docx"]) .page-shapes-behind-layer, .app-whiteboard .workspace:not([data-mode="docx"]) .page-shapes-layer {
+  display: none;
+}
+
+
+.app-whiteboard .workspace[data-mode="docx"] .document-container {
+  background-color: transparent;
+  box-shadow: none;
+  border-radius: 4px;
+}
+
+
+.app-whiteboard .workspace[data-mode="docx"] .paper-canvas {
+  position: relative;
+  z-index: 10;
+  background-color: transparent;
+  box-shadow: none;
+  min-height: calc(
+    var(--page-count, 1) * var(--page-height, 1123px) +
+      (var(--page-count, 1) - 1) * var(--page-gap, 24px)
+  );
+}
+
+
+.app-whiteboard .page-breaks-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-gap, 24px);
+}
+
+
+.app-whiteboard .page-sheet {
+  position: relative;
+  width: 100%;
+  height: var(--page-height, 1123px);
+  flex-shrink: 0;
+  background-color: var(--paper-bg);
+  box-shadow: var(--paper-shadow);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+
+.app-whiteboard .page-sheet-number {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--paper-muted);
+  opacity: 0.7;
+  user-select: none;
+}
+
+
+.app-whiteboard .hf-edit-bar {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0.35rem 1rem;
+  background-color: var(--chrome-surface);
+  border-bottom: 1px solid var(--chrome-border);
+  font-size: 0.8rem;
+  color: var(--chrome-text);
+  flex-shrink: 0;
+}
+
+
+.app-whiteboard .hf-edit-bar.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .hf-edit-label {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+
+.app-whiteboard .hf-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .workspace.is-editing-hf .paper-canvas {
+  opacity: 0.42;
+}
+
+
+.app-whiteboard .workspace.is-editing-hf .page-breaks-layer {
+  z-index: 25;
+}
+
+
+.app-whiteboard .page-sheet-header-wrap {
+  position: absolute;
+  top: 12px;
+  left: var(--doc-margin, 1in);
+  right: var(--doc-margin, 1in);
+  height: calc(var(--doc-margin, 1in) - 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+
+.app-whiteboard .page-sheet-header-wrap[data-valign="top"] {
+  justify-content: flex-start;
+}
+
+
+.app-whiteboard .page-sheet-header-wrap[data-valign="middle"] {
+  justify-content: center;
+}
+
+
+.app-whiteboard .page-sheet-header-wrap[data-valign="bottom"] {
+  justify-content: flex-end;
+}
+
+
+.app-whiteboard .page-sheet-header {
+  min-height: 22px;
+  font-family: var(--doc-font, Georgia, "Times New Roman", serif);
+  font-size: calc(var(--doc-font-size, 12pt) * 1.07);
+  line-height: var(--doc-line-height, 1.15);
+  color: var(--paper-muted);
+  outline: none;
+  user-select: text;
+}
+
+
+.app-whiteboard .page-sheet-header p, .app-whiteboard .page-sheet-footer-text p {
+  margin: 0;
+}
+
+
+.app-whiteboard .page-sheet-header h1, .app-whiteboard .page-sheet-footer-text h1 {
+  margin: 0;
+  font-size: 1.85em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+
+.app-whiteboard .page-sheet-header h2, .app-whiteboard .page-sheet-footer-text h2 {
+  margin: 0;
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+
+.app-whiteboard .page-sheet-header h3, .app-whiteboard .page-sheet-footer-text h3 {
+  margin: 0;
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+
+.app-whiteboard .page-sheet-footer-wrap {
+  position: absolute;
+  bottom: 14px;
+  left: var(--doc-margin, 1in);
+  right: var(--doc-margin, 1in);
+}
+
+
+.app-whiteboard .page-sheet-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--paper-muted);
+}
+
+
+.app-whiteboard .page-sheet-footer-text {
+  flex: 1;
+  min-height: 20px;
+  font-family: var(--doc-font, Georgia, "Times New Roman", serif);
+  font-size: 11px;
+  line-height: var(--doc-line-height, 1.15);
+  outline: none;
+  user-select: text;
+}
+
+
+.app-whiteboard .page-sheet-hf-tag {
+  display: none;
+  font-size: 0.65rem;
+  font-weight: 600;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  border: 1px solid var(--chrome-border);
+  border-radius: 3px;
+  padding: 0.08rem 0.35rem;
+  margin-top: 3px;
+  user-select: none;
+}
+
+
+.app-whiteboard .workspace.is-editing-hf .page-sheet-header-wrap, .app-whiteboard .workspace.is-editing-hf .page-sheet-footer-wrap {
+  pointer-events: auto;
+}
+
+
+.app-whiteboard .workspace.is-editing-hf .page-sheet-header {
+  border-bottom: 1px dashed var(--accent);
+  padding-bottom: 4px;
+  color: var(--paper-text);
+}
+
+
+.app-whiteboard .workspace.is-editing-hf .page-sheet-footer {
+  border-top: 1px dashed var(--accent);
+  padding-top: 4px;
+  color: var(--paper-text);
+}
+
+
+.app-whiteboard .workspace.is-editing-hf .page-sheet-hf-tag {
+  display: inline-block;
+}
+
+
+.app-whiteboard .workspace.is-editing-hf .page-sheet-header:empty::before, .app-whiteboard .workspace.is-editing-hf .page-sheet-footer-text:empty::before {
+  content: attr(data-placeholder);
+  opacity: 0.45;
+}
+
+
+.app-whiteboard .page-sheet-footer-text {
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* Find & Replace Bar */
+.app-whiteboard .find-replace-bar {
+  display: none;
+  padding: 0.4rem 1rem;
+  background-color: var(--chrome-surface);
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .find-replace-bar.is-open {
+  display: block;
+}
+
+
+.app-whiteboard .find-replace-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+
+.app-whiteboard .find-input {
+  width: 185px;
+  padding: 0.28rem 0.5rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 5px;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+  outline: none;
+}
+
+
+.app-whiteboard .find-input:focus {
+  border-color: var(--accent);
+}
+
+
+.app-whiteboard .find-match-count {
+  min-width: 58px;
+  font-size: 0.74rem;
+  color: var(--chrome-muted);
+  text-align: center;
+}
+
+
+/* Hyperlink Popover */
+.app-whiteboard .link-insert-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+
+.app-whiteboard .link-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: 240px;
+  padding: 0.65rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+
+.app-whiteboard .link-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .link-popover-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .link-popover-field input {
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 5px;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+  outline: none;
+}
+
+
+.app-whiteboard .link-popover-field input:focus {
+  border-color: var(--accent);
+}
+
+
+.app-whiteboard .link-popover-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+
+/* Editor Right-Click Icon Context Menu */
+.app-whiteboard .editor-context-menu {
+  display: none;
+  position: fixed;
+  z-index: 120;
+  padding: 0.3rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+
+.app-whiteboard .editor-context-menu.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .context-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+
+.app-whiteboard .context-menu-row + .context-menu-row {
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .context-menu-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--chrome-text);
+  cursor: pointer;
+}
+
+
+.app-whiteboard .context-menu-icon-btn:hover:not(:disabled) {
+  background-color: var(--chrome-surface-hover, rgba(128, 128, 128, 0.14));
+}
+
+
+.app-whiteboard .context-menu-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+
+.app-whiteboard .context-menu-icon-btn.is-danger:not(:disabled) {
+  color: var(--danger, #dc2626);
+}
+
+
+.app-whiteboard .context-menu-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 0.2rem;
+  background-color: var(--chrome-border);
+}
+
+
+.app-whiteboard .context-menu-font-row {
+  gap: 0.3rem;
+}
+
+
+.app-whiteboard .context-menu-select {
+  height: 26px;
+  padding: 0 0.35rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 5px;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.78rem;
+  outline: none;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .context-menu-select:focus {
+  border-color: var(--accent);
+}
+
+
+.app-whiteboard .context-menu-select-font {
+  flex: 1 1 auto;
+  min-width: 130px;
+  max-width: 190px;
+}
+
+
+.app-whiteboard .context-menu-select-size {
+  flex: 0 0 auto;
+  min-width: 58px;
+}
+
+
+/* Header & Footer Modal */
+.app-whiteboard .hf-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background-color: rgba(15, 23, 42, 0.35);
+}
+
+
+.app-whiteboard .hf-modal-backdrop.is-open {
+  display: block;
+}
+
+
+.app-whiteboard .hf-modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  width: min(420px, calc(100vw - 2rem));
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+}
+
+
+.app-whiteboard .hf-modal.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .hf-modal-body {
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+
+.app-whiteboard .shape-wrap-spacer {
+  pointer-events: none;
+  user-select: none;
+}
+
+
+.app-whiteboard .word-shape {
+  position: absolute;
+  pointer-events: auto;
+  cursor: move;
+  outline: none;
+  user-select: none;
+}
+
+
+.app-whiteboard .word-shape-box.is-selected {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+.app-whiteboard .word-shape-line.is-selected .word-shape-svg {
+  filter: drop-shadow(0 0 2px rgba(37, 99, 235, 0.55));
+}
+
+
+.app-whiteboard .word-shape-svg {
+  display: block;
+  overflow: visible;
+}
+
+
+.app-whiteboard .word-shape.has-shadow-soft .word-shape-svg, .app-whiteboard .word-shape.has-shadow-soft .word-shape-image-clip {
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.22));
+}
+
+
+.app-whiteboard .word-shape.has-shadow-medium .word-shape-svg, .app-whiteboard .word-shape.has-shadow-medium .word-shape-image-clip {
+  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.34));
+}
+
+
+.app-whiteboard .word-shape.has-shadow-strong .word-shape-svg, .app-whiteboard .word-shape.has-shadow-strong .word-shape-image-clip {
+  filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.48));
+}
+
+
+.app-whiteboard .word-shape-line {
+  pointer-events: none;
+}
+
+
+.app-whiteboard .word-shape-line .word-shape-hit, .app-whiteboard .word-shape-line .shape-handle {
+  pointer-events: auto;
+}
+
+
+.app-whiteboard .word-shape-label {
+  position: absolute;
+  inset: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  pointer-events: none;
+  word-break: break-word;
+  overflow: hidden;
+  padding: 2px 4px;
+}
+
+
+.app-whiteboard .word-shape-label.is-editing {
+  pointer-events: auto;
+  cursor: text;
+  user-select: text;
+  border: 1px dashed var(--accent);
+  border-radius: 4px;
+  outline: none;
+}
+
+
+.app-whiteboard .word-shape-label.is-editing:empty::before {
+  content: attr(data-placeholder);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+
+.app-whiteboard .word-shape-label p, .app-whiteboard .word-shape-label h1, .app-whiteboard .word-shape-label h2, .app-whiteboard .word-shape-label h3, .app-whiteboard .word-shape-label blockquote, .app-whiteboard .word-shape-label pre {
+  margin: 0.1em 0;
+}
+
+
+.app-whiteboard .word-shape-label ul, .app-whiteboard .word-shape-label ol {
+  margin: 0.1em 0;
+  padding-left: 1.25em;
+  text-align: left;
+}
+
+
+.app-whiteboard .shape-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid #52525b;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+
+.app-whiteboard .shape-handle-nw { left: 0; top: 0; cursor: nwse-resize; }
+
+.app-whiteboard .shape-handle-n { left: 50%; top: 0; cursor: ns-resize; }
+
+.app-whiteboard .shape-handle-ne { left: 100%; top: 0; cursor: nesw-resize; }
+
+.app-whiteboard .shape-handle-e { left: 100%; top: 50%; cursor: ew-resize; }
+
+.app-whiteboard .shape-handle-se { left: 100%; top: 100%; cursor: nwse-resize; }
+
+.app-whiteboard .shape-handle-s { left: 50%; top: 100%; cursor: ns-resize; }
+
+.app-whiteboard .shape-handle-sw { left: 0; top: 100%; cursor: nesw-resize; }
+
+.app-whiteboard .shape-handle-w { left: 0; top: 50%; cursor: ew-resize; }
+
+.app-whiteboard .shape-endpoint, .app-whiteboard .shape-endpoint:active {
+  cursor: crosshair;
+}
+
+
+.app-whiteboard .shape-snap-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(37, 99, 235, 0.35);
+  border: 1.5px solid var(--accent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 20;
+}
+
+
+.app-whiteboard .shape-snap-dot.is-active {
+  width: 11px;
+  height: 11px;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+
+.app-whiteboard .shape-align-guide-x, .app-whiteboard .shape-align-guide-y {
+  position: absolute;
+  pointer-events: none;
+  z-index: 18;
+}
+
+
+.app-whiteboard .shape-align-guide-x {
+  width: 0;
+  border-left: 1px dashed var(--accent);
+}
+
+
+.app-whiteboard .shape-align-guide-y {
+  height: 0;
+  border-top: 1px dashed var(--accent);
+}
+
+
+.app-whiteboard .shape-rotate-stem {
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  width: 1px;
+  height: 20px;
+  background-color: #52525b;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+
+.app-whiteboard .shape-rotate-handle {
+  position: absolute;
+  left: 50%;
+  top: -32px;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 1.5px solid #52525b;
+  color: #3f3f46;
+  font-size: 12px;
+  line-height: 17px;
+  text-align: center;
+  cursor: grab;
+  z-index: 5;
+}
+
+
+.app-whiteboard .shape-mini-toolbar {
+  display: none;
+  position: absolute;
+  z-index: 45;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.45rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  box-shadow: var(--paper-shadow);
+}
+
+
+.app-whiteboard .shape-mini-toolbar.is-visible {
+  display: flex;
+}
+
+
+.app-whiteboard .shape-color-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+
+.app-whiteboard .shape-color-dropdown.is-hidden, .app-whiteboard .shape-text-toggle.is-hidden {
+  display: none;
+}
+
+
+.app-whiteboard .shape-text-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+
+.app-whiteboard .shape-text-toggle input {
+  margin: 0;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .shape-picker-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+
+.app-whiteboard .shape-swatch-bar {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  background-color: #ffffff;
+}
+
+
+.app-whiteboard .shape-swatch-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.1s ease;
+}
+
+
+.app-whiteboard .shape-swatch-btn:hover {
+  transform: scale(1.1);
+  border-color: var(--accent, #2563eb);
+}
+
+
+.app-whiteboard .shape-color-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 65;
+  width: 296px;
+  padding: 0.6rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+}
+
+
+.app-whiteboard .shape-color-popover.is-open, .app-whiteboard .shape-align-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .shape-color-popover.is-open {
+  display: block;
+}
+
+
+.app-whiteboard .shape-effects-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 65;
+  width: 224px;
+  padding: 0.5rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+}
+
+
+.app-whiteboard .shape-effects-popover.is-open {
+  display: block;
+}
+
+
+.app-whiteboard .shape-effects-first {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+
+.app-whiteboard .shape-effects-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+
+.app-whiteboard .shape-effects-val {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .shape-opacity-slider {
+  width: 100%;
+  margin: 0.2rem 0 0.35rem;
+  accent-color: var(--accent, #2563eb);
+  cursor: pointer;
+}
+
+
+.app-whiteboard .shape-grad-presets {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+
+.app-whiteboard .shape-grad-swatch {
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid var(--chrome-border);
+  cursor: pointer;
+  padding: 0;
+}
+
+
+.app-whiteboard .shape-grad-swatch:hover {
+  transform: scale(1.06);
+}
+
+
+.app-whiteboard .shape-grad-preset-1 {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+
+.app-whiteboard .shape-grad-preset-2 {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+}
+
+
+.app-whiteboard .shape-grad-preset-3 {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+
+
+.app-whiteboard .shape-grad-preset-4 {
+  background: linear-gradient(135deg, #10b981, #0d9488);
+}
+
+
+.app-whiteboard .shape-grad-preset-5 {
+  background: linear-gradient(135deg, #f8fafc, #cbd5e1);
+}
+
+
+.app-whiteboard .shape-grad-custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+
+.app-whiteboard .shape-grad-color-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  color: var(--chrome-muted);
+  cursor: pointer;
+}
+
+
+.app-whiteboard .shape-grad-color-field input[type="color"] {
+  width: 24px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--chrome-border);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .shape-align-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 65;
+  width: 128px;
+  padding: 0.3rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+
+.app-whiteboard .shape-ends-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 65;
+  width: 220px;
+  padding: 0.45rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+}
+
+
+.app-whiteboard .shape-wrap-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 65;
+  width: 148px;
+  padding: 0.3rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+
+.app-whiteboard .shape-ends-popover.is-open, .app-whiteboard .shape-wrap-popover.is-open, .app-whiteboard .shape-order-popover.is-open, .app-whiteboard .shape-size-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .shape-size-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 65;
+  width: 210px;
+  padding: 0.5rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+
+.app-whiteboard .shape-size-unit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.app-whiteboard .shape-size-unit-select {
+  padding: 0.15rem 0.35rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 4px;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.74rem;
+}
+
+
+.app-whiteboard .shape-size-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+
+.app-whiteboard .shape-size-field {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .shape-size-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.22rem 0.35rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 4px;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.app-whiteboard .shape-dim-line-x, .app-whiteboard .shape-dim-line-y {
+  position: absolute;
+  pointer-events: none;
+  z-index: 30;
+}
+
+
+.app-whiteboard .shape-dim-line-x {
+  height: 0;
+  border-top: 1px dashed #ef4444;
+}
+
+
+.app-whiteboard .shape-dim-line-y {
+  width: 0;
+  border-left: 1px dashed #ef4444;
+}
+
+
+.app-whiteboard .shape-dim-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.08rem 0.32rem;
+  border-radius: 3px;
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.app-whiteboard .shape-dim-label-x {
+  transform: translate(-50%, calc(-100% - 4px));
+}
+
+
+.app-whiteboard .shape-dim-label-y {
+  transform: translate(6px, -50%);
+}
+
+
+.app-whiteboard .path-draw-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+
+.app-whiteboard .path-draft-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+
+.app-whiteboard .path-draft-readout {
+  position: absolute;
+  pointer-events: none;
+  padding: 0.14rem 0.42rem;
+  border-radius: 4px;
+  background-color: #18181b;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.app-whiteboard .path-edge-dim-wrap, .app-whiteboard .path-edge-dim-input {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 35;
+  pointer-events: auto;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.app-whiteboard .path-edge-dim-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+
+.app-whiteboard .path-edge-dim-pill {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background-color: #ffffff;
+  color: var(--accent);
+  border-radius: 4px;
+  padding: 0.08rem 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+
+.app-whiteboard .path-edge-lock-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background-color: #ffffff;
+  color: var(--text-muted);
+  border-radius: 3px;
+  padding: 0.06rem 0.24rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+
+.app-whiteboard .path-edge-lock-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
+.app-whiteboard .path-edge-lock-btn.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+
+.app-whiteboard .line-axis-anchor-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--border);
+}
+
+
+.app-whiteboard .line-axis-anchor-btns {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+
+.app-whiteboard .path-edge-dim-pill:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+
+.app-whiteboard .path-edge-dim-input {
+  width: 68px;
+  padding: 0.12rem 0.3rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #18181b;
+  text-align: center;
+  outline: none;
+}
+
+
+.app-whiteboard .path-vertex-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid var(--accent);
+  cursor: move;
+  z-index: 36;
+  pointer-events: auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+
+.app-whiteboard .path-vertex-handle:hover {
+  background-color: var(--accent);
+}
+
+
+.app-whiteboard .path-vertex-handle.has-radius {
+  border-color: #10b981;
+  background-color: #ecfdf5;
+}
+
+
+.app-whiteboard .path-corner-rad-popover {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  background-color: #ffffff;
+  border: 1.5px solid var(--accent);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  z-index: 40;
+  pointer-events: auto;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+
+
+.app-whiteboard .path-corner-rad-input {
+  width: 52px;
+  padding: 0.1rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #18181b;
+  font-size: 0.72rem;
+  text-align: center;
+  outline: none;
+}
+
+
+.app-whiteboard .path-corner-rad-input:focus {
+  border-color: var(--accent);
+}
+
+
+.app-whiteboard .path-angle-dim-pill {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 35;
+  pointer-events: auto;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+
+.app-whiteboard .path-angle-dim-pill:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+
+.app-whiteboard .path-angle-dim-input {
+  width: 56px;
+  padding: 0.1rem 0.25rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #18181b;
+  font-size: 0.7rem;
+  text-align: center;
+  outline: none;
+}
+
+
+.app-whiteboard .shape-order-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 65;
+  width: 148px;
+  padding: 0.3rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+
+.app-whiteboard .shape-wrap-popover .shape-menu-item.is-active {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+
+.app-whiteboard .shape-ends-first {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+
+.app-whiteboard .shape-none-btn {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  padding: 0.25rem 0.45rem;
+  margin-bottom: 0.35rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .shape-none-btn:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .shape-swatches-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.28rem;
+}
+
+
+.app-whiteboard .shape-swatch-item {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  cursor: pointer;
+  padding: 0;
+}
+
+
+.app-whiteboard .shape-swatch-item:hover {
+  transform: scale(1.1);
+}
+
+
+.app-whiteboard .shape-border-section {
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--chrome-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+
+.app-whiteboard .shape-border-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .shape-border-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22rem;
+}
+
+
+.app-whiteboard .shape-opt-btn {
+  appearance: none;
+  border: 1px solid var(--chrome-border);
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.72rem;
+  padding: 0.18rem 0.4rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .shape-opt-btn:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .shape-opt-btn.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+
+.app-whiteboard .paper-canvas {
+  background-color: var(--paper-bg);
+  color: var(--paper-text);
+  box-shadow: var(--paper-shadow);
+  border-radius: 4px;
+  min-height: var(--page-height, 1123px);
+  padding: var(--doc-margin, 1in);
+  outline: none;
+  font-family: var(--doc-font, Georgia, "Times New Roman", serif);
+  font-size: calc(var(--doc-font-size, 12pt) * 1.07);
+  line-height: var(--doc-line-height, 1.15);
+  overflow-wrap: break-word;
+}
+
+
+.app-whiteboard .paper-canvas:empty::before {
+  content: attr(data-placeholder);
+  color: var(--paper-muted);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+
+.app-whiteboard .paper-canvas a[href] {
+  position: relative;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .paper-canvas a[href]:hover::after {
+  content: "Hold Ctrl + click link";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 0.25rem 0.5rem;
+  border-radius: 5px;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  border: 1px solid var(--chrome-border);
+  box-shadow: var(--paper-shadow);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 40;
+}
+
+
+.app-whiteboard .paper-canvas h1, .app-whiteboard .paper-canvas h2, .app-whiteboard .paper-canvas h3, .app-whiteboard .paper-canvas h4 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.3;
+  margin: 1.2em 0 0.5em;
+  color: var(--paper-text);
+}
+
+
+.app-whiteboard .paper-canvas h1:first-child, .app-whiteboard .paper-canvas h2:first-child, .app-whiteboard .paper-canvas h3:first-child, .app-whiteboard .paper-canvas p:first-child {
+  margin-top: 0;
+}
+
+
+.app-whiteboard .paper-canvas h1 {
+  font-size: 2rem;
+}
+
+
+.app-whiteboard .paper-canvas h2 {
+  font-size: 1.5rem;
+}
+
+
+.app-whiteboard .paper-canvas h3 {
+  font-size: 1.2rem;
+}
+
+
+.app-whiteboard .paper-canvas p {
+  margin: 0 0 8pt;
+}
+
+
+.app-whiteboard .paper-canvas ul, .app-whiteboard .paper-canvas ol {
+  margin: 0 0 0.9em;
+  padding-left: 1.75rem;
+}
+
+
+.app-whiteboard .paper-canvas li {
+  margin-bottom: 0.25em;
+}
+
+
+.app-whiteboard .paper-canvas blockquote {
+  margin: 1em 0;
+  padding: 0.5rem 1rem;
+  border-left: 4px solid var(--paper-quote-border);
+  background-color: var(--paper-code-bg);
+  color: var(--paper-muted);
+  font-style: italic;
+}
+
+
+.app-whiteboard .paper-canvas pre {
+  margin: 1em 0;
+  padding: 0.85rem 1rem;
+  background-color: var(--paper-code-bg);
+  border: 1px solid var(--paper-border);
+  border-radius: 6px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+
+.app-whiteboard .paper-canvas code {
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 0.88em;
+  background-color: var(--paper-code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+
+.app-whiteboard .paper-canvas pre code {
+  background: transparent;
+  padding: 0;
+}
+
+
+.app-whiteboard .paper-canvas a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+
+.app-whiteboard .paper-canvas img, .app-whiteboard .paper-canvas .doc-image {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0.35em 0;
+  border-radius: 2px;
+}
+
+
+.app-whiteboard .word-shape-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+
+.app-whiteboard .word-shape-image-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+
+.app-whiteboard .word-shape-image-clip .word-shape-image {
+  position: absolute;
+  max-width: none;
+}
+
+
+.app-whiteboard .word-shape-image-ghost {
+  position: absolute;
+  opacity: 0.28;
+  pointer-events: none;
+  max-width: none;
+}
+
+
+.app-whiteboard .word-shape-box.is-cropping {
+  outline: 1.5px dashed var(--accent);
+  outline-offset: 2px;
+}
+
+
+.app-whiteboard .word-shape-box.is-cropping .shape-handle {
+  background-color: #18181b;
+  border-color: #ffffff;
+}
+
+
+.app-whiteboard .mini-btn.is-hidden {
+  display: none;
+}
+
+
+.app-whiteboard .mini-btn.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+
+.app-whiteboard .paper-canvas table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+
+.app-whiteboard .paper-canvas th, .app-whiteboard .paper-canvas td {
+  border: 1px solid var(--paper-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+
+.app-whiteboard .paper-canvas th {
+  background-color: var(--paper-code-bg);
+  font-weight: 600;
+}
+
+
+/* Markdown Source Canvas */
+.app-whiteboard .markdown-canvas {
+  display: none;
+  width: 100%;
+  min-height: var(--page-height, 1123px);
+  padding: 48px 56px;
+  border: 1px solid var(--chrome-border);
+  border-radius: 4px;
+  box-shadow: var(--paper-shadow);
+  background-color: var(--md-bg);
+  color: var(--md-text);
+  font-family: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-y: hidden;
+  resize: none;
+  outline: none;
+}
+
+
+.app-whiteboard .workspace[data-mode="docx"] .paper-canvas {
+  display: block;
+}
+
+
+.app-whiteboard .workspace[data-mode="docx"] .markdown-canvas {
+  display: none;
+}
+
+
+.app-whiteboard .workspace[data-mode="md"] .paper-canvas, .app-whiteboard .workspace[data-mode="html"] .paper-canvas, .app-whiteboard .workspace[data-mode="txt"] .paper-canvas {
+  display: none;
+}
+
+
+.app-whiteboard .workspace[data-mode="md"] .markdown-canvas, .app-whiteboard .workspace[data-mode="html"] .markdown-canvas, .app-whiteboard .workspace[data-mode="txt"] .markdown-canvas {
+  display: block;
+}
+
+
+.app-whiteboard .print-source-view, .app-whiteboard .print-doc-header, .app-whiteboard .print-doc-footer {
+  display: none;
+}
+
+
+/* Status Bar */
+.app-whiteboard .status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 1rem;
+  background-color: var(--chrome-bg);
+  border-top: 1px solid var(--chrome-border);
+  font-size: 0.78rem;
+  color: var(--chrome-muted);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+
+.app-whiteboard .status-left, .app-whiteboard .status-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+
+.app-whiteboard .status-badge {
+  background-color: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  color: var(--chrome-text);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+
+.app-whiteboard .status-autosave.is-off {
+  color: var(--chrome-muted);
+  opacity: 0.85;
+}
+
+
+.app-whiteboard .status-autosave.is-active {
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .status-autosave.is-saving {
+  color: var(--accent, #2563eb);
+  border-color: var(--accent, #2563eb);
+}
+
+
+.app-whiteboard .theme-toggle {
+  appearance: none;
+  border: 1px solid var(--chrome-border);
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.18rem 0.55rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .theme-toggle:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+
+.app-whiteboard .zoom-btn, .app-whiteboard .zoom-value {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--chrome-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+
+.app-whiteboard .zoom-btn {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.app-whiteboard .zoom-value {
+  min-width: 38px;
+  padding: 0.2rem 0.3rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+
+.app-whiteboard .zoom-btn:hover, .app-whiteboard .zoom-value:hover {
+  background-color: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .zoom-slider {
+  width: 84px;
+  height: 4px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+
+/* Settings Button & Drawer */
+.app-whiteboard .btn-more-dots {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin-left: 0.15rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--chrome-muted);
+  cursor: pointer;
+}
+
+
+.app-whiteboard .btn-more-dots:hover {
+  background-color: var(--chrome-hover);
+  color: var(--chrome-text);
+  border-color: var(--chrome-border);
+}
+
+
+.app-whiteboard .settings-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: rgba(0, 0, 0, 0.28);
+}
+
+
+.app-whiteboard .settings-backdrop.is-open {
+  display: block;
+}
+
+
+.app-whiteboard .settings-drawer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 100;
+  width: 960px;
+  max-width: 90vw;
+  height: 640px;
+  max-height: 85vh;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  box-shadow: var(--paper-shadow);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translate(-50%, -48%) scale(0.96);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  pointer-events: none;
+}
+
+
+.app-whiteboard .settings-drawer.is-open {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+
+.app-whiteboard .settings-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .settings-drawer-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .btn-close-settings, .app-whiteboard .settings-close-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0.25rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .btn-close-settings:hover, .app-whiteboard .settings-close-btn:hover {
+  background-color: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .settings-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+
+.app-whiteboard .settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+
+.app-whiteboard .settings-section-header {
+  margin-top: 0.45rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--chrome-border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .settings-section-header:first-child {
+  margin-top: 0;
+}
+
+
+.app-whiteboard .settings-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+
+.app-whiteboard .settings-inline-status {
+  font-size: 0.76rem;
+  color: var(--chrome-accent, #2563eb);
+  font-weight: 500;
+}
+
+
+.app-whiteboard .settings-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .settings-select {
+  min-width: 170px;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .settings-drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .settings-version {
+  margin-right: auto;
+  font-size: 0.78rem;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .settings-footer-btn {
+  appearance: none;
+  border: 1px solid var(--chrome-border);
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .settings-footer-btn:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .settings-footer-btn.is-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+
+.app-whiteboard .settings-switch {
+  appearance: none;
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: var(--chrome-border);
+  border: 1px solid var(--chrome-border);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+
+.app-whiteboard .settings-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: transform 0.15s ease;
+}
+
+
+.app-whiteboard .settings-switch:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+
+.app-whiteboard .settings-switch:checked::after {
+  transform: translateX(16px);
+}
+
+
+.app-whiteboard .notes-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 110;
+  transition: opacity 0.16s ease;
+}
+
+
+.app-whiteboard .notes-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.app-whiteboard .notes-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.97);
+  width: min(560px, 92vw);
+  height: min(460px, 80vh);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+
+.app-whiteboard .notes-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+.app-whiteboard .notes-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .notes-modal-body {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  display: flex;
+}
+
+
+.app-whiteboard .notes-modal-textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  background-color: var(--paper-bg, #ffffff);
+  color: var(--paper-text, #18181b);
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  outline: none;
+}
+
+
+.app-whiteboard .notes-modal-textarea:focus {
+  border-color: var(--accent);
+}
+
+
+.app-whiteboard .dict-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.38);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 115;
+  transition: opacity 0.16s ease;
+}
+
+
+.app-whiteboard .dict-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.app-whiteboard .dict-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.97);
+  width: min(460px, 90vw);
+  max-height: min(420px, 78vh);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+
+.app-whiteboard .dict-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+.app-whiteboard .dict-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .dict-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.85rem 1rem;
+}
+
+
+.app-whiteboard .dict-modal-empty {
+  margin: 0.5rem 0;
+  font-size: 0.84rem;
+  color: var(--chrome-muted);
+  text-align: center;
+}
+
+
+.app-whiteboard .dict-words-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+
+.app-whiteboard .dict-word-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--chrome-border);
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+}
+
+
+.app-whiteboard .dict-word-remove {
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 0 0.15rem;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .dict-word-remove:hover {
+  color: #dc2626;
+}
+
+
+.app-whiteboard .dict-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .convert-menu-empty {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.78rem;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .prompt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.38);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 115;
+  transition: opacity 0.16s ease;
+}
+
+
+.app-whiteboard .prompt-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.app-whiteboard .prompt-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.97);
+  width: min(400px, 90vw);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+
+.app-whiteboard .prompt-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+.app-whiteboard .prompt-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .prompt-modal-body {
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+
+.app-whiteboard .prompt-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .prompt-modal-input {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.85rem;
+  outline: none;
+}
+
+
+.app-whiteboard .prompt-modal-input:focus {
+  border-color: var(--accent);
+}
+
+
+.app-whiteboard .prompt-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .all-templates-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.97);
+  width: min(680px, 92vw);
+  max-height: min(560px, 84vh);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+
+.app-whiteboard .all-templates-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+.app-whiteboard .all-templates-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.9rem 1rem;
+}
+
+
+.app-whiteboard .whats-new-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.97);
+  width: min(520px, 92vw);
+  max-height: min(540px, 84vh);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 125;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+
+.app-whiteboard .whats-new-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+.app-whiteboard .whats-new-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background-color: var(--accent-soft, rgba(37, 99, 235, 0.12));
+  color: var(--accent, #2563eb);
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+
+.app-whiteboard .whats-new-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.9rem 1.15rem;
+}
+
+
+.app-whiteboard .whats-new-intro {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .whats-new-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .notes-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .notes-modal-status {
+  margin-right: auto;
+  font-size: 0.75rem;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .quit-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 130;
+  transition: opacity 0.16s ease;
+}
+
+
+.app-whiteboard .quit-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.app-whiteboard .quit-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.97);
+  width: min(420px, 92vw);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 140;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+
+.app-whiteboard .quit-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+.app-whiteboard .quit-modal-header {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .quit-modal-body {
+  padding: 1rem;
+}
+
+
+.app-whiteboard .quit-modal-message {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .quit-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .lucide {
+  display: block;
+  flex-shrink: 0;
+}
+
+
+.app-whiteboard .lucide-xs {
+  width: 14px;
+  height: 14px;
+}
+
+
+.app-whiteboard .lucide-sm {
+  width: 16px;
+  height: 16px;
+}
+
+
+.app-whiteboard .shape-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+
+.app-whiteboard .zoom-btn, .app-whiteboard .btn-dismiss-warning, .app-whiteboard .btn-close-settings, .app-whiteboard .settings-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.app-whiteboard .convert-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+
+.app-whiteboard .convert-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  min-width: 196px;
+  padding: 0.3rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+
+.app-whiteboard .convert-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .convert-menu-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+  text-align: left;
+  padding: 0.38rem 0.6rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .convert-menu-item:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+/* Right-hand Tools & Inspector Pane */
+.app-whiteboard .inspector-edge-toggle {
+  appearance: none;
+  border: none;
+  border-left: 1px solid var(--chrome-border);
+  background-color: var(--chrome-surface);
+  color: var(--chrome-muted);
+  width: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+
+.app-whiteboard .inspector-edge-toggle:hover {
+  background-color: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .inspector-edge-toggle.is-open .lucide {
+  transform: rotate(180deg);
+}
+
+
+.app-whiteboard .inspector-edge-toggle.is-hidden {
+  display: none;
+}
+
+
+.app-whiteboard .app-shell[data-has-document="false"] .inspector-pane, .app-whiteboard .app-shell[data-has-document="false"] .inspector-edge-toggle {
+  display: none;
+}
+
+
+.app-whiteboard .workspace-row > .dock-left {
+  order: -2;
+}
+
+
+.app-whiteboard .workspace-row > .workspace {
+  order: 0;
+}
+
+
+.app-whiteboard .workspace-row > .inspector-edge-toggle {
+  order: 1;
+}
+
+
+.app-whiteboard .workspace-row > .inspector-pane {
+  order: 2;
+}
+
+
+.app-whiteboard .workspace-row > .dock-right {
+  order: 3;
+}
+
+
+.app-whiteboard .inspector-pane {
+  width: 272px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chrome-bg);
+  border-left: 1px solid var(--chrome-border);
+  color: var(--chrome-text);
+  overflow: hidden;
+  transition: width 0.18s ease, border-color 0.18s ease;
+}
+
+
+.app-whiteboard .dock-side > .inspector-pane {
+  height: 100%;
+  border-left: none;
+  border-right: none;
+}
+
+
+.app-whiteboard .dock-side > .inspector-pane.is-collapsed {
+  display: none;
+}
+
+
+.app-whiteboard .inspector-pane.is-dock-left {
+  order: -1;
+  border-left: none;
+  border-right: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .inspector-pane.is-floating {
+  position: fixed;
+  left: var(--inspector-x, auto);
+  top: var(--inspector-y, 112px);
+  z-index: 80;
+  max-height: calc(100vh - 144px);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  box-shadow: var(--paper-shadow);
+  transition: none;
+}
+
+
+.app-whiteboard .inspector-pane.is-floating.is-collapsed {
+  display: none;
+}
+
+
+.app-whiteboard .inspector-pane.is-dragging {
+  transition: none;
+  user-select: none;
+}
+
+
+.app-whiteboard .inspector-pane.is-collapsed {
+  width: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+
+.app-whiteboard .inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--chrome-border);
+  background-color: var(--chrome-surface);
+  flex-shrink: 0;
+  cursor: grab;
+  user-select: none;
+}
+
+
+.app-whiteboard .inspector-pane.is-dragging .inspector-header {
+  cursor: grabbing;
+}
+
+
+.app-whiteboard .inspector-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+
+.app-whiteboard .inspector-close-btn.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+
+.app-whiteboard .inspector-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--chrome-muted);
+  white-space: nowrap;
+}
+
+
+.app-whiteboard .inspector-close-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .inspector-close-btn:hover {
+  background-color: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .inspector-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.35rem 0;
+}
+
+
+.app-whiteboard .inspector-section {
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .inspector-section:last-child {
+  border-bottom: none;
+}
+
+
+.app-whiteboard .inspector-section-toggle {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+
+.app-whiteboard .inspector-section-toggle:hover {
+  background-color: var(--chrome-surface);
+}
+
+
+.app-whiteboard .inspector-section.is-section-collapsed .inspector-section-toggle .lucide {
+  transform: rotate(-90deg);
+}
+
+
+.app-whiteboard .inspector-section.is-section-collapsed .inspector-section-body {
+  display: none;
+}
+
+
+.app-whiteboard .inspector-section-body {
+  padding: 0.15rem 0.75rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+
+.app-whiteboard .inspector-tool-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .inspector-tool-tip {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .inspector-tool-shortcut {
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+
+.app-whiteboard .inspector-kv {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+}
+
+
+.app-whiteboard .inspector-k {
+  color: var(--chrome-muted);
+  flex-shrink: 0;
+}
+
+
+.app-whiteboard .inspector-v {
+  color: var(--chrome-text);
+  font-weight: 500;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.app-whiteboard .inspector-sublabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--chrome-muted);
+  margin-top: 0.25rem;
+}
+
+
+.app-whiteboard .inspector-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+
+.app-whiteboard .inspector-styles-wrap {
+  position: relative;
+  width: 100%;
+}
+
+
+.app-whiteboard .inspector-styles-toggle {
+  appearance: none;
+  width: 100%;
+  border: 1px solid var(--chrome-border);
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.35rem 0.55rem;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .inspector-styles-toggle:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .inspector-styles-toggle-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.app-whiteboard .inspector-styles-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 65;
+  padding: 0.35rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+
+.app-whiteboard .inspector-styles-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .inspector-chip-btn {
+  appearance: none;
+  border: 1px solid var(--chrome-border);
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.74rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+
+.app-whiteboard .inspector-chip-btn.is-icon-only {
+  padding: 0.28rem;
+  min-width: 28px;
+  height: 28px;
+}
+
+
+.app-whiteboard .inspector-chip-btn:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .inspector-chip-btn.is-active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+
+.app-whiteboard .inspector-chip-btn.is-danger:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+
+.app-whiteboard .inspector-url-preview {
+  font-size: 0.73rem;
+  color: var(--accent);
+  background-color: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  border-radius: 5px;
+  padding: 0.28rem 0.45rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.app-whiteboard .inspector-muted-note {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .inspector-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+
+
+.app-whiteboard .inspector-stat-box {
+  background-color: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  padding: 0.35rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.app-whiteboard .inspector-stat-val {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .inspector-stat-lbl {
+  font-size: 0.67rem;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .inspector-outline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+
+.app-whiteboard .inspector-outline-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.76rem;
+  text-align: left;
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.app-whiteboard .inspector-outline-item:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .inspector-outline-item.level-h2 {
+  padding-left: 0.85rem;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .inspector-outline-item.level-h3 {
+  padding-left: 1.3rem;
+  font-size: 0.72rem;
+  color: var(--chrome-muted);
+}
+
+
+/* Columns Menu & Multi-Column Layouts */
+.app-whiteboard .columns-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+
+.app-whiteboard .columns-menu-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  min-width: 210px;
+  padding: 0.35rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+
+.app-whiteboard .columns-menu-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard #word-editor[data-columns="2"], .app-whiteboard #word-editor[data-columns="3"] {
+  column-fill: auto;
+  height: var(--page-height, 1123px);
+  column-rule: 1px solid var(--paper-border);
+}
+
+
+.app-whiteboard #word-editor[data-columns="2"] {
+  column-count: 2;
+  column-gap: 28px;
+}
+
+
+.app-whiteboard #word-editor[data-columns="3"] {
+  column-count: 3;
+  column-gap: 22px;
+}
+
+
+.app-whiteboard .doc-columns {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0.65rem 0;
+}
+
+
+.app-whiteboard .doc-columns[data-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+.app-whiteboard .doc-columns[data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+.app-whiteboard .doc-col {
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px dashed var(--paper-border);
+  border-radius: 4px;
+}
+
+
+.app-whiteboard .doc-col > p:first-child {
+  margin-top: 0;
+}
+
+
+.app-whiteboard .doc-col > p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* Context Menu Spelling Submenu */
+.app-whiteboard .context-menu-spelling-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+
+.app-whiteboard .context-menu-color-letter {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+.app-whiteboard .context-menu-color-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 150;
+  padding: 0.35rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  gap: 0.25rem;
+}
+
+
+.app-whiteboard .context-menu-color-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .context-menu-swatch {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--chrome-border);
+  border-radius: 4px;
+  padding: 0;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .context-menu-swatch.is-none {
+  background: linear-gradient(135deg, transparent 44%, #dc2626 44%, #dc2626 56%, transparent 56%);
+  background-color: var(--paper-bg);
+}
+
+
+.app-whiteboard .context-menu-swatch:hover {
+  transform: scale(1.1);
+}
+
+
+.app-whiteboard .context-menu-spelling-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.25rem 0.45rem;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+
+.app-whiteboard .context-menu-spelling-btn:hover, .app-whiteboard .context-menu-spelling-btn[aria-expanded="true"] {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .context-menu-spelling-btn.has-suggestions {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+
+.app-whiteboard .context-menu-spelling-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 120;
+  min-width: 165px;
+  padding: 0.3rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+
+.app-whiteboard .context-menu-spelling-popover.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .context-menu-spelling-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: left;
+  padding: 0.32rem 0.55rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .context-menu-spelling-item:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .context-menu-spelling-item.is-secondary {
+  border-top: 1px solid var(--chrome-border);
+  margin-top: 0.15rem;
+  padding-top: 0.4rem;
+  color: var(--chrome-muted);
+  font-size: 0.73rem;
+}
+
+
+.app-whiteboard .context-menu-spelling-status {
+  font-size: 0.74rem;
+  color: var(--chrome-muted);
+  padding: 0.3rem 0.5rem;
+}
+
+
+.app-whiteboard #word-editor::highlight(grammar-error) {
+  text-decoration: underline wavy #2563eb;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+
+.app-whiteboard #word-editor::highlight(spelling-error) {
+  text-decoration: underline wavy #dc2626;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+
+.app-whiteboard .grammar-underline-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  overflow: hidden;
+}
+
+
+.app-whiteboard .spelling-underline-mark, .app-whiteboard .grammar-underline-mark {
+  position: absolute;
+  height: 3px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 6px 3px;
+}
+
+
+.app-whiteboard .spelling-underline-mark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3' viewBox='0 0 6 3'%3E%3Cpath d='M0 2.2 Q1.5 0.4 3 2.2 T6 2.2' fill='none' stroke='%23dc2626' stroke-width='1.1'/%3E%3C/svg%3E");
+}
+
+
+.app-whiteboard .grammar-underline-mark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3' viewBox='0 0 6 3'%3E%3Cpath d='M0 2.2 Q1.5 0.4 3 2.2 T6 2.2' fill='none' stroke='%232563eb' stroke-width='1.1'/%3E%3C/svg%3E");
+}
+
+
+/* BoardFlow Shape Spellcheck Underlines & Menu */
+.app-whiteboard .bf-spell-underline-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+
+.app-whiteboard .bf-spelling-underline-mark, .app-whiteboard .bf-grammar-underline-mark {
+  position: absolute;
+  height: 3px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 6px 3px;
+}
+
+
+.app-whiteboard .bf-spelling-underline-mark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3' viewBox='0 0 6 3'%3E%3Cpath d='M0 2.2 Q1.5 0.4 3 2.2 T6 2.2' fill='none' stroke='%23dc2626' stroke-width='1.1'/%3E%3C/svg%3E");
+}
+
+
+.app-whiteboard .bf-grammar-underline-mark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3' viewBox='0 0 6 3'%3E%3Cpath d='M0 2.2 Q1.5 0.4 3 2.2 T6 2.2' fill='none' stroke='%232563eb' stroke-width='1.1'/%3E%3C/svg%3E");
+}
+
+
+.app-whiteboard .bf-spelling-menu {
+  position: fixed;
+  min-width: 185px;
+  max-width: 250px;
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 220;
+}
+
+
+.app-whiteboard .bf-spelling-menu.hidden {
+  display: none;
+}
+
+
+.app-whiteboard .bf-spelling-menu-label {
+  padding: 4px 8px 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .bf-spelling-menu-status {
+  padding: 5px 8px;
+  font-size: 12px;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .bf-spelling-menu-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .bf-spelling-menu-item:hover:not(:disabled) {
+  background: var(--chrome-hover);
+}
+
+
+.app-whiteboard .bf-spelling-menu-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+
+.app-whiteboard .bf-spelling-menu-item.is-suggestion {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+
+.app-whiteboard .bf-spelling-menu-sep {
+  height: 1px;
+  margin: 3px 4px;
+  background: var(--chrome-border);
+}
+
+
+.app-whiteboard .app-shell:not([data-mode="docx"]) .grammar-underline-layer {
+  display: none;
+}
+
+
+@media print {
+
+  .app-whiteboard .grammar-underline-layer {
+    display: none;
+  }
+
+
+}
+
+
+/* Focus Mode */
+.app-whiteboard .app-shell[data-focus-mode="true"] .format-toolbar, .app-whiteboard .app-shell[data-focus-mode="true"] .dock-side, .app-whiteboard .app-shell[data-focus-mode="true"] .inspector-pane, .app-whiteboard .app-shell[data-focus-mode="true"] .inspector-edge-toggle, .app-whiteboard .app-shell[data-focus-mode="true"] .doc-tab-bar, .app-whiteboard .app-shell[data-focus-mode="true"] .toolbar-group.is-floating {
+  display: none;
+}
+
+
+.app-whiteboard .focus-mode-btn.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+
+/* Draft Recovery Banner */
+.app-whiteboard .draft-recovery-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 1rem;
+  background-color: var(--accent-soft);
+  border-bottom: 1px solid var(--accent);
+  color: var(--chrome-text);
+  font-size: 0.8rem;
+}
+
+
+.app-whiteboard .draft-recovery-banner.is-hidden {
+  display: none;
+}
+
+
+.app-whiteboard .draft-recovery-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.app-whiteboard .style-editor-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 118;
+  transition: opacity 0.16s ease;
+}
+
+
+.app-whiteboard .style-editor-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.app-whiteboard .style-editor-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.97);
+  width: min(520px, 92vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+
+.app-whiteboard .style-editor-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+.app-whiteboard .style-editor-header, .app-whiteboard .style-editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .style-editor-footer {
+  border-bottom: none;
+  border-top: 1px solid var(--chrome-border);
+  justify-content: flex-end;
+}
+
+
+.app-whiteboard .style-editor-body {
+  padding: 0.9rem 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+
+.app-whiteboard .style-editor-saved-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+
+.app-whiteboard .style-editor-saved-wrap.is-hidden {
+  display: none;
+}
+
+
+.app-whiteboard .style-editor-saved-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+
+.app-whiteboard .style-editor-saved-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--chrome-border);
+  border-radius: 999px;
+  background-color: var(--chrome-surface);
+  overflow: hidden;
+}
+
+
+.app-whiteboard .style-editor-saved-chip.is-active {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+
+.app-whiteboard .style-editor-saved-load, .app-whiteboard .style-editor-saved-del {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 0.76rem;
+  padding: 0.22rem 0.5rem;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .style-editor-saved-del {
+  padding-left: 0.2rem;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .style-editor-saved-del:hover {
+  color: #dc2626;
+}
+
+
+.app-whiteboard .style-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem 0.85rem;
+}
+
+
+.app-whiteboard .style-editor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+
+.app-whiteboard .style-editor-field-wide {
+  grid-column: 1 / -1;
+}
+
+
+.app-whiteboard .style-editor-field-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--chrome-muted);
+}
+
+
+.app-whiteboard .style-editor-input, .app-whiteboard .style-editor-select {
+  width: 100%;
+  height: 32px;
+  padding: 0 0.55rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.82rem;
+}
+
+
+.app-whiteboard .style-editor-color-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+
+.app-whiteboard .style-editor-color-input {
+  width: 44px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  background-color: var(--chrome-surface);
+  cursor: pointer;
+}
+
+
+.app-whiteboard .style-editor-mini-btn {
+  appearance: none;
+  height: 32px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .style-editor-mini-btn:hover {
+  background-color: var(--chrome-hover);
+}
+
+
+.app-whiteboard .style-editor-mini-btn.is-active {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+
+.app-whiteboard .style-editor-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+
+.app-whiteboard .style-editor-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+
+.app-whiteboard .style-editor-preview {
+  min-height: 64px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  background-color: var(--paper-bg);
+  font-family: var(--preview-font, Georgia, serif);
+  font-size: var(--preview-size, 12pt);
+  color: var(--preview-color, var(--paper-text));
+  font-weight: var(--preview-weight, 400);
+  font-style: var(--preview-italic, normal);
+  text-decoration: var(--preview-decoration, none);
+  text-align: var(--preview-align, left);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.app-whiteboard .style-editor-error {
+  margin-right: auto;
+  font-size: 0.76rem;
+  color: #dc2626;
+}
+
+
+.app-whiteboard #word-editor [data-bottom-border="true"] {
+  border-bottom: 1.5px solid #cbd5e1;
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+
+.app-whiteboard .paper-canvas.has-shapes:empty::before {
+  content: none;
+}
+
+
+.app-whiteboard .shape-size-grid.is-hidden {
+  display: none;
+}
+
+
+/* Marquee Shape Selection */
+.app-whiteboard .page-shapes-layer.is-marquee-mode {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+
+.app-whiteboard .shape-marquee-box {
+  position: absolute;
+  pointer-events: none;
+  z-index: 40;
+  border-radius: 2px;
+}
+
+
+.app-whiteboard .shape-marquee-box.is-window {
+  border: 1.5px solid #2563eb;
+  background-color: rgba(37, 99, 235, 0.12);
+}
+
+
+.app-whiteboard .shape-marquee-box.is-crossing {
+  border: 1.5px dashed #16a34a;
+  background-color: rgba(22, 163, 74, 0.12);
+}
+
+
+.app-whiteboard #shape-spacing-popover {
+  min-width: 268px;
+}
+
+
+.app-whiteboard .shape-gap-ref-field > span {
+  white-space: nowrap;
+}
+
+
+.app-whiteboard .shape-gap-ref-field .shape-size-unit-select {
+  width: auto;
+  min-width: 92px;
+  flex: 1;
+}
+
+
+/* 2-Tier Shape Mini Toolbar */
+.app-whiteboard .shape-mini-toolbar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.3rem;
+}
+
+
+.app-whiteboard .shape-mini-row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+
+.app-whiteboard .shape-mini-row-top {
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+
+.app-whiteboard .shape-mini-delete {
+  margin-left: auto;
+}
+
+
+/* BoardFlow Infinite Whiteboard Viewport */
+.app-whiteboard .board-workspace {
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+
+.app-whiteboard .app-shell[data-has-document="false"] .board-viewport, .app-whiteboard .app-shell[data-has-document="false"] .header-right-actions {
+  display: none;
+}
+
+
+.app-whiteboard .board-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--paper-bg, #ffffff);
+  cursor: default;
+}
+
+
+.app-whiteboard .board-viewport[data-grid="true"] {
+  background-image: radial-gradient(circle, var(--chrome-border, rgba(148, 163, 184, 0.45)) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+
+html[data-theme="dark"] .app-whiteboard .board-viewport {
+  background-color: #181c24;
+}
+
+
+html[data-theme="dark"] .app-whiteboard .board-viewport[data-grid="true"] {
+  background-image: radial-gradient(circle, rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+}
+
+
+html[data-theme="dark"] .app-whiteboard .board-minimap {
+  background-color: rgba(24, 28, 36, 0.92);
+}
+
+
+.app-whiteboard .board-viewport.is-pan-tool {
+  cursor: grab;
+}
+
+
+.app-whiteboard .board-viewport.is-panning {
+  cursor: grabbing;
+}
+
+
+.app-whiteboard .board-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+
+.app-whiteboard .board-shapes-layer {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+
+.app-whiteboard .board-viewport.is-draw-tool {
+  cursor: crosshair;
+}
+
+
+.app-whiteboard .board-draw-preview {
+  position: absolute;
+  pointer-events: none;
+}
+
+
+.app-whiteboard .word-shape-frame {
+  border: 1.5px dashed var(--chrome-border, #94a3b8);
+  border-radius: 8px;
+  background-color: rgba(148, 163, 184, 0.06);
+}
+
+
+.app-whiteboard .word-shape-frame-title {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background-color: var(--chrome-surface, #f1f5f9);
+  border: 1px solid var(--chrome-border, #cbd5e1);
+  color: var(--chrome-text, #334155);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  outline: none;
+}
+
+
+.app-whiteboard .word-shape-text {
+  border-radius: 4px;
+}
+
+
+.app-whiteboard .word-shape-text:hover:not(.is-selected) {
+  outline: 1px dashed var(--chrome-border, #94a3b8);
+}
+
+
+.app-whiteboard .word-shape-text .word-shape-label {
+  justify-content: flex-start;
+  text-align: left;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+
+/* Frame Jumper */
+.app-whiteboard .frame-nav-wrap {
+  position: relative;
+}
+
+
+.app-whiteboard .frame-nav-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 190px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  background-color: var(--chrome-surface, #ffffff);
+  border: 1px solid var(--chrome-border, #cbd5e1);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+  z-index: 60;
+}
+
+
+.app-whiteboard .frame-nav-popover.is-open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+
+.app-whiteboard .frame-nav-empty {
+  padding: 6px 8px;
+  font-size: 0.78rem;
+  color: var(--chrome-muted, #64748b);
+}
+
+
+/* Minimap */
+.app-whiteboard .board-minimap {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 160px;
+  height: 108px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--chrome-border, #cbd5e1);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  z-index: 30;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .board-minimap.is-hidden {
+  display: none;
+}
+
+
+/* Drawing Options Bar */
+.app-whiteboard .draw-options-bar {
+  display: none;
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background-color: var(--chrome-surface, #ffffff);
+  border: 1px solid var(--chrome-border, #cbd5e1);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  z-index: 35;
+}
+
+
+.app-whiteboard .draw-options-bar.is-visible {
+  display: flex;
+}
+
+
+.app-whiteboard .draw-color-swatches, .app-whiteboard .draw-width-options, .app-whiteboard .draw-tip-options {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+
+.app-whiteboard .draw-tip-options {
+  padding-left: 8px;
+  border-left: 1px solid var(--chrome-border, #cbd5e1);
+}
+
+
+.app-whiteboard .draw-tip-options.is-hidden {
+  display: none;
+}
+
+
+.app-whiteboard .draw-color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+
+.app-whiteboard .draw-color-dot.is-active {
+  border-color: var(--accent, #2563eb);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+}
+
+
+.app-whiteboard .draw-color-black { background-color: #1a1a1a; }
+
+.app-whiteboard .draw-color-blue { background-color: #2563eb; }
+
+.app-whiteboard .draw-color-red { background-color: #dc2626; }
+
+.app-whiteboard .draw-color-green { background-color: #16a34a; }
+
+.app-whiteboard .draw-color-amber { background-color: #eab308; }
+
+.app-whiteboard .draw-color-purple { background-color: #9333ea; }
+
+
+.app-whiteboard .board-viewport.is-eraser-tool {
+  cursor: cell;
+}
+
+
+.app-whiteboard .board-viewport.is-format-painter {
+  cursor: copy;
+}
+
+
+/* Quick-Connect Ports */
+.app-whiteboard .shape-connect-port {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 2px solid var(--accent, #2563eb);
+  opacity: 0;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  cursor: crosshair;
+  z-index: 12;
+}
+
+
+.app-whiteboard .word-shape-box:hover .shape-connect-port, .app-whiteboard .word-shape-box.is-selected .shape-connect-port {
+  opacity: 1;
+}
+
+
+.app-whiteboard .shape-connect-port:hover {
+  transform: scale(1.25);
+  background-color: var(--accent, #2563eb);
+}
+
+
+.app-whiteboard .shape-connect-port-n { top: calc(-16px / var(--board-zoom, 1)); left: 50%; margin-left: -5px; }
+
+.app-whiteboard .shape-connect-port-e { right: calc(-16px / var(--board-zoom, 1)); top: 50%; margin-top: -5px; }
+
+.app-whiteboard .shape-connect-port-s { bottom: calc(-16px / var(--board-zoom, 1)); left: 50%; margin-left: -5px; }
+
+.app-whiteboard .shape-connect-port-w { left: calc(-16px / var(--board-zoom, 1)); top: 50%; margin-top: -5px; }
+
+
+/* Line / Arrow Midpoint Label */
+.app-whiteboard .word-shape-line-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--chrome-border, #cbd5e1);
+  color: #1a1a1a;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: text;
+}
+
+
+.app-whiteboard .word-shape-line-label.is-editing {
+  outline: 1.5px dashed var(--accent, #2563eb);
+  min-width: 36px;
+}
+
+
+/* Text Formatting & Lock Controls */
+.app-whiteboard .shape-font-select {
+  appearance: auto;
+  height: 24px;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  color: var(--chrome-text);
+  background-color: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .shape-font-select option {
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+}
+
+
+.app-whiteboard .shape-font-family-select {
+  min-width: 108px;
+  max-width: 128px;
+}
+
+
+.app-whiteboard .shape-bold-btn.is-active, .app-whiteboard .shape-lock-btn.is-active, .app-whiteboard .shape-text-align-btn.is-active {
+  background-color: var(--accent, #2563eb);
+  color: #ffffff;
+}
+
+
+.app-whiteboard .shape-text-align-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+
+.app-whiteboard .shape-text-color-input {
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--chrome-border, #cbd5e1);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .word-shape.is-locked {
+  cursor: not-allowed;
+}
+
+
+.app-whiteboard .word-shape.is-locked .shape-handle, .app-whiteboard .word-shape.is-locked .shape-rotate-stem, .app-whiteboard .word-shape.is-locked .shape-rotate-handle, .app-whiteboard .word-shape.is-locked .shape-connect-port {
+  display: none;
+}
+
+
+/* Canvas Context Menu */
+.app-whiteboard .canvas-context-menu {
+  display: none;
+  position: absolute;
+  min-width: 168px;
+  padding: 5px;
+  background-color: var(--chrome-surface, #ffffff);
+  border: 1px solid var(--chrome-border, #cbd5e1);
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+  flex-direction: column;
+  gap: 2px;
+  z-index: 70;
+}
+
+
+.app-whiteboard .canvas-context-menu.is-open {
+  display: flex;
+}
+
+
+.app-whiteboard .canvas-context-item {
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--chrome-text, #1e293b);
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+
+.app-whiteboard .canvas-context-item:hover:not(:disabled) {
+  background-color: var(--chrome-hover, rgba(37, 99, 235, 0.1));
+}
+
+
+.app-whiteboard .canvas-context-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+
+.app-whiteboard .canvas-context-divider {
+  height: 1px;
+  margin: 3px 4px;
+  background-color: var(--chrome-border, #e2e8f0);
+}
+
+
+.app-whiteboard .recent-template-thumb-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+
+/* Flow Suite Toast */
+.app-whiteboard .flow-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%) translateY(8px);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--chrome-bg);
+  color: var(--chrome-text);
+  border: 1px solid var(--chrome-border);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+
+.app-whiteboard .flow-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* Standard WordFlow-style Icon Context Menu */
+.app-whiteboard .editor-context-menu {
+  display: none;
+  position: fixed;
+  z-index: 120;
+  padding: 0.3rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.app-whiteboard .editor-context-menu.is-open {
+  display: flex;
+}
+
+.app-whiteboard .context-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.app-whiteboard .context-menu-row + .context-menu-row {
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--chrome-border);
+}
+
+.app-whiteboard .context-menu-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--chrome-text);
+  cursor: pointer;
+}
+
+.app-whiteboard .context-menu-icon-btn:hover:not(:disabled) {
+  background-color: var(--chrome-hover);
+}
+
+.app-whiteboard .context-menu-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.app-whiteboard .context-menu-icon-btn.has-submenu {
+  width: auto;
+  min-width: 34px;
+  padding: 0 4px;
+  gap: 2px;
+}
+
+.app-whiteboard .context-menu-icon-btn.has-suggestions {
+  color: var(--accent);
+}
+
+.app-whiteboard .context-menu-submenu-caret {
+  width: 10px;
+  height: 10px;
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.app-whiteboard .context-menu-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 0.2rem;
+  background-color: var(--chrome-border);
+}
+
+.app-whiteboard .context-menu-submenu-wrap {
+  position: relative;
+}
+
+.app-whiteboard .context-menu-submenu-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 130;
+  min-width: 165px;
+  padding: 0.3rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.app-whiteboard .context-menu-submenu-wrap.is-open .context-menu-submenu-popover {
+  display: flex;
+}
+
+.app-whiteboard .context-menu-spelling-status {
+  padding: 0.35rem 0.5rem;
+  font-size: 0.76rem;
+  color: var(--chrome-muted);
+}
+
+.app-whiteboard .context-menu-spelling-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  padding: 0.35rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-whiteboard .context-menu-spelling-item:hover {
+  background-color: var(--chrome-hover);
+}
+
+.app-whiteboard .context-menu-spelling-item.is-secondary {
+  border-top: 1px solid var(--chrome-border);
+  margin-top: 0.15rem;
+  padding-top: 0.45rem;
+  color: var(--accent);
+}
+
+.app-whiteboard .context-menu-font-row {
+  gap: 0.3rem;
+}
+
+.app-whiteboard .context-menu-select {
+  height: 26px;
+  padding: 0 0.35rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 5px;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.78rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.app-whiteboard .context-menu-select:focus {
+  border-color: var(--accent);
+}
+
+.app-whiteboard .context-menu-select-font {
+  flex: 1 1 auto;
+  min-width: 130px;
+  max-width: 190px;
+}
+
+.app-whiteboard .context-menu-select-size {
+  flex: 0 0 auto;
+  min-width: 58px;
+}
+
+.app-whiteboard .shape-mini-toolbar .context-menu-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--chrome-muted);
+  cursor: grab;
+  flex-shrink: 0;
+}
+
+.app-whiteboard .shape-mini-toolbar .context-menu-drag-handle:hover {
+  background-color: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+.app-whiteboard .shape-mini-toolbar .context-menu-drag-handle.is-dragging {
+  cursor: grabbing;
+}
+
+/* Keep selection handles, rotate handle, and connection ports at a constant screen size across zoom levels */
+.app-whiteboard .shape-handle,
+.app-whiteboard .shape-snap-dot {
+  transform: translate(-50%, -50%) scale(calc(1 / var(--board-zoom, 1)));
+}
+
+.app-whiteboard .shape-connect-port {
+  transform: scale(calc(1 / var(--board-zoom, 1)));
+}
+
+.app-whiteboard .shape-connect-port:hover {
+  transform: scale(calc(1.25 / var(--board-zoom, 1)));
+}
+
+.app-whiteboard .shape-rotate-stem {
+  top: calc(-34px / var(--board-zoom, 1));
+  width: calc(1px / var(--board-zoom, 1));
+  height: calc(14px / var(--board-zoom, 1));
+}
+
+.app-whiteboard .shape-rotate-handle {
+  top: calc(-46px / var(--board-zoom, 1));
+  transform: translateX(-50%) scale(calc(1 / var(--board-zoom, 1)));
+  transform-origin: center top;
+}
+
+.app-whiteboard .shape-color-popover {
+  width: 296px;
+  padding: 0.6rem;
+}
+
+.app-whiteboard .bf-table-btn-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.app-whiteboard .bf-table-picker-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 80;
+}
+
+.app-whiteboard .bf-table-picker-popover.is-hidden {
+  display: none;
+}
+
+.app-whiteboard .word-shape-table {
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.app-whiteboard .word-shape-table-wrap {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.app-whiteboard .word-shape-table-wrap table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  color: var(--chrome-text);
+}
+
+.app-whiteboard .word-shape-table-wrap th,
+.app-whiteboard .word-shape-table-wrap td {
+  border: 1px solid var(--chrome-border);
+  padding: 0.5rem 0.75rem;
+  min-width: 48px;
+  text-align: left;
+  vertical-align: top;
+  font-weight: normal;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.app-whiteboard .word-shape-table-wrap table[data-table-borders="none"] th,
+.app-whiteboard .word-shape-table-wrap table[data-table-borders="none"] td {
+  border-color: transparent;
+}
+
+.app-whiteboard .word-shape-table-wrap table[data-show-gridlines="true"][data-table-borders="none"] th,
+.app-whiteboard .word-shape-table-wrap table[data-show-gridlines="true"][data-table-borders="none"] td {
+  outline: 1px dashed rgba(148, 163, 184, 0.35);
+  outline-offset: -1px;
+}
+
+.app-whiteboard .bf-table-mini-bar {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 25;
+}
+
+.app-whiteboard .word-shape-table.is-selected .bf-table-mini-bar,
+.app-whiteboard .word-shape-table.is-editing-table .bf-table-mini-bar {
+  display: flex;
+}
+
+.app-whiteboard #bf-shape-ends-popover {
+  width: max-content;
+  min-width: 210px;
+}
+
+.app-whiteboard #bf-shape-ends-popover .shape-border-options {
+  flex-wrap: nowrap;
+}
+
+.app-whiteboard .shape-midpoint {
+  cursor: grab;
+  background-color: var(--accent, #2563eb);
+  border-color: #ffffff;
+}
+
+.app-whiteboard .shape-midpoint:active {
+  cursor: grabbing;
+}
+
+html:not([data-theme="dark"]) .app-whiteboard .board-viewport[data-grid="true"] {
+  background-image: radial-gradient(circle, #b6bcc4 1px, transparent 1px);
+}
+
+.app-whiteboard .board-viewport.is-print-area-tool {
+  cursor: crosshair;
+}
+
+.app-whiteboard .shape-print-area-box {
+  position: absolute;
+  pointer-events: none;
+  z-index: 45;
+  border: 2px dashed #2563eb;
+  background-color: rgba(37, 99, 235, 0.1);
+  border-radius: 2px;
+}
+
+.app-whiteboard .print-scope-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.app-whiteboard .print-scope-row.is-hidden,
+.app-whiteboard .prompt-modal-field.is-hidden {
+  display: none;
+}
+
+.app-whiteboard .print-area-status {
+  font-size: 0.78rem;
+  color: var(--chrome-muted);
+}
+
+.app-whiteboard .bf-print-sheet {
+  display: none;
+}
+
+@media print {
+  .app-whiteboard.is-active .app-shell,
+  .app-whiteboard.is-active .prompt-modal,
+  .app-whiteboard.is-active .prompt-modal-backdrop,
+  .app-whiteboard.is-active .settings-drawer,
+  .app-whiteboard.is-active .settings-backdrop {
+    display: none !important;
+  }
+
+  .app-whiteboard.is-active .bf-print-sheet {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .app-whiteboard.is-active .bf-print-sheet svg {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+  }
+}
+
+
+.app-whiteboard img.brand-mark {
+  display: block;
+  object-fit: cover;
+  background-color: transparent;
+  flex-shrink: 0;
+}
+
+.app-whiteboard {
+  --accent: #8038f0;
+  --accent-hover: #6a28d4;
+  --accent-soft: #efe7fe;
+}
+
+html[data-theme="dark"] .app-whiteboard {
+  --accent: #9556f6;
+  --accent-hover: #ad7cfa;
+  --accent-soft: #311d54;
+}
+
+.app-whiteboard .board-minimap {
+  bottom: 58px;
+}
+
+/* Unified Settings Modal (matches TaskFlow & NoteFlow) */
+.app-whiteboard .settings-backdrop {
+  z-index: 140;
+  background-color: rgba(15, 23, 42, 0.5);
+}
+
+.app-whiteboard .settings-drawer {
+  z-index: 141;
+  width: min(960px, 92vw);
+  height: min(640px, 86vh);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--paper-shadow);
+}
+
+.app-whiteboard .settings-drawer-header {
+  padding: 14px 20px;
+}
+
+.app-whiteboard .settings-drawer-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.app-whiteboard .settings-drawer-body {
+  padding: 18px 20px;
+}
+
+.app-whiteboard .settings-drawer-footer {
+  padding: 12px 20px;
+}

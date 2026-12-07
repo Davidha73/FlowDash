@@ -1,9 +1,33 @@
 import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-dialog';
-import { createIconPlaceholder, initIcons } from './modules/icons.js';
-import { loadSettings, saveSettings } from './modules/settingsStore.js';
-import { initWindowState } from './modules/windowState.js';
-import { createSettingsDrawer } from './modules/settingsDrawer.js';
+import { createIconPlaceholder, initIcons } from './shared/icons.js';
+import { getCustomTemplates, getRecentDocuments, loadSettings, saveSettings } from './shared/settingsStore.js';
+import { initWindowState } from './shared/windowState.js';
+import { initFlowSelectionDrag, registerShellCloser, registerShellNavigator, sendFlowHandoff } from './shared/flowLink.js';
+import { createSettingsDrawer } from './shell/settingsDrawer.js';
+import { upgradeSettingsDrawerToTwoPane } from './shared/settingsNav.js';
+import { createTemplateActionsController } from './shell/templateActions.js';
+import { createRecentActionsController } from './shell/recentActions.js';
+import { createViewManager } from './shell/viewManager.js';
+import { createAppSwitcher } from './shell/appSwitcher.js';
+import { initDecemberSnow } from './shell/snowOverlay.js';
+import { registerChristmasSnowController } from './shared/christmasSettings.js';
+import { mountWordApp } from './apps/wordflow/index.js';
+import { mountNotesApp } from './apps/noteflow/index.js';
+import { mountWhiteboardApp } from './apps/boardflow/index.js';
+import { mountTasksApp } from './apps/taskflow/index.js';
+import { collectDueTasks } from './apps/taskflow/modules/tasksStore.js';
+import wordflowIcon from './assets/icons/wordflow.png';
+import boardflowIcon from './assets/icons/boardflow.png';
+import noteflowIcon from './assets/icons/noteflow.png';
+import taskflowIcon from './assets/icons/taskflow.svg';
+
+const APP_ICONS = {
+  wordflow: wordflowIcon,
+  boardflow: boardflowIcon,
+  noteflow: noteflowIcon,
+  taskflow: taskflowIcon,
+};
 
 const STARTER_TEMPLATES = [
   {
@@ -181,62 +205,137 @@ async function initApp() {
 
   initWindowState(settings.window, (windowPatch) => saveSettings({ window: windowPatch }));
 
+  let currentSnowEnabled = settings.snowEnabled !== false;
+  let currentBlizzardEnabled = settings.blizzardEnabled !== false;
+  let blizzardTriggerTimer = 0;
+
+  if (new Date().getMonth() === 11) {
+    document.documentElement.classList.add('is-december');
+  }
+
+  const snowController = initDecemberSnow({
+    snowEnabled: currentSnowEnabled,
+    blizzardEnabled: currentBlizzardEnabled,
+  });
+  registerChristmasSnowController(snowController);
+
+  upgradeSettingsDrawerToTwoPane(document.getElementById('settings-drawer'), {
+    heading: 'FlowSuite Preferences',
+    sectionIcons: { christmas: 'snowflake' },
+  });
+
   createSettingsDrawer({
     getTheme: () => currentTheme,
     getDefaultFilter: () => currentFilter,
+    getSnowEnabled: () => currentSnowEnabled,
+    getBlizzardEnabled: () => currentBlizzardEnabled,
     onThemeChange: applyTheme,
     onDefaultFilterChange: (f) => setFilter(f),
+    onChristmasChange: ({ snowEnabled, blizzardEnabled }) => {
+      if (typeof snowEnabled === 'boolean') {
+        currentSnowEnabled = snowEnabled;
+        snowController.setSnowEnabled(snowEnabled);
+      }
+      if (typeof blizzardEnabled === 'boolean') {
+        currentBlizzardEnabled = blizzardEnabled;
+        snowController.setBlizzardEnabled(blizzardEnabled);
+      }
+    },
+    onTriggerBlizzard: () => {
+      if (blizzardTriggerTimer) window.clearTimeout(blizzardTriggerTimer);
+      blizzardTriggerTimer = window.setTimeout(() => {
+        blizzardTriggerTimer = 0;
+        snowController.triggerBlizzard();
+      }, 3000);
+    },
   });
+
+  let refreshTaskRemindersOnActivate = null;
+
+  function updateRunningAppCards(status) {
+    ['wordflow', 'boardflow', 'noteflow', 'taskflow'].forEach((appKey) => {
+      const running = Boolean(status?.[appKey]);
+      const cardEl = document.querySelector(`.app-card[data-app="${appKey}"]`);
+      cardEl?.classList.toggle('is-running', running);
+      const quitBtnEl = document.getElementById(`btn-quit-${appKey}`);
+      if (quitBtnEl) {
+        quitBtnEl.disabled = !running;
+      }
+    });
+    const runningCount =
+      (status?.wordflow ? 1 : 0) +
+      (status?.boardflow ? 1 : 0) +
+      (status?.noteflow ? 1 : 0) +
+      (status?.taskflow ? 1 : 0);
+    const summaryEl = document.getElementById('status-suite-summary');
+    if (summaryEl) {
+      summaryEl.textContent =
+        runningCount === 0
+          ? 'Flow Suite • All views idle (low memory)'
+          : `Flow Suite • ${runningCount} view${runningCount === 1 ? '' : 's'} active`;
+    }
+  }
+
+  let appSwitcher = null;
+
+  const viewManager = createViewManager({
+    onViewChange: (viewKey, status) => {
+      updateRunningAppCards(status);
+      appSwitcher?.sync(viewKey, status);
+      if (viewKey === 'dashboard') {
+        refreshTaskRemindersOnActivate?.();
+      }
+    },
+  });
+  viewManager.registerView('dashboard', { el: document.getElementById('view-dashboard') });
+  viewManager.registerView('wordflow', { el: document.getElementById('view-wordflow'), mount: mountWordApp });
+  viewManager.registerView('noteflow', { el: document.getElementById('view-noteflow'), mount: mountNotesApp });
+  viewManager.registerView('boardflow', { el: document.getElementById('view-boardflow'), mount: mountWhiteboardApp });
+  viewManager.registerView('taskflow', { el: document.getElementById('view-taskflow'), mount: mountTasksApp });
+  registerShellNavigator((viewKey) => viewManager.switchTo(viewKey));
+  registerShellCloser((viewKey) => viewManager.closeView(viewKey));
+
+  appSwitcher = createAppSwitcher({
+    appIcons: APP_ICONS,
+    onSwitch: (viewKey) => viewManager.switchTo(viewKey),
+    onClose: (appKey) => quitTarget(appKey),
+    getActiveView: () => viewManager.getActiveView(),
+    getRunningStates: () => viewManager.getRunningStates(),
+  });
+  appSwitcher.sync(viewManager.getActiveView(), viewManager.getRunningStates());
+  initFlowSelectionDrag({ getActiveView: () => viewManager.getActiveView() });
 
   async function launchTarget(target, actionPayload = null) {
     try {
-      const payloadStr = actionPayload
-        ? JSON.stringify({ flowSuite: 1, createdAt: new Date().toISOString(), ...actionPayload })
-        : null;
-      await invoke('launch_flow_app', { target, payload: payloadStr });
-      const label = target === 'wordflow' ? 'WordFlow' : target === 'boardflow' ? 'BoardFlow' : 'NoteFlow';
-      showToast(`Opening ${label}…`);
-      window.setTimeout(refreshRunningApps, 800);
+      if (actionPayload) {
+        await sendFlowHandoff(target, actionPayload);
+      } else {
+        await viewManager.switchTo(target);
+      }
     } catch {
-      showToast(`Could not launch ${target}`);
+      showToast(`Could not open ${target}`);
     }
   }
 
   async function quitTarget(target) {
     try {
-      await invoke('quit_flow_app', { target });
-      const label = target === 'wordflow' ? 'WordFlow' : target === 'boardflow' ? 'BoardFlow' : 'NoteFlow';
-      showToast(`Closing ${label}…`);
-      window.setTimeout(refreshRunningApps, 800);
+      viewManager.closeView(target);
+      const label =
+        target === 'wordflow'
+          ? 'WordFlow'
+          : target === 'boardflow'
+            ? 'BoardFlow'
+            : target === 'taskflow'
+              ? 'TaskFlow'
+              : 'NoteFlow';
+      showToast(`Closed ${label} view`);
     } catch {
       showToast(`Could not close ${target}`);
     }
   }
 
   async function refreshRunningApps() {
-    try {
-      const status = await invoke('get_running_flow_apps');
-      ['wordflow', 'boardflow', 'noteflow'].forEach((appKey) => {
-        const running = Boolean(status?.[appKey]);
-        const cardEl = document.querySelector(`.app-card[data-app="${appKey}"]`);
-        cardEl?.classList.toggle('is-running', running);
-        const quitBtnEl = document.getElementById(`btn-quit-${appKey}`);
-        if (quitBtnEl) {
-          quitBtnEl.disabled = !running;
-        }
-      });
-      const runningCount =
-        (status?.wordflow ? 1 : 0) + (status?.boardflow ? 1 : 0) + (status?.noteflow ? 1 : 0);
-      const summaryEl = document.getElementById('status-suite-summary');
-      if (summaryEl) {
-        summaryEl.textContent =
-          runningCount === 0
-            ? 'Flow Suite • All editor apps closed (low memory)'
-            : `Flow Suite • ${runningCount} app${runningCount === 1 ? '' : 's'} running`;
-      }
-    } catch {
-      // Ignore outside Tauri
-    }
+    updateRunningAppCards(viewManager.getRunningStates());
   }
 
   let filteredRecentsCache = [];
@@ -247,6 +346,20 @@ async function initApp() {
       card.classList.toggle('is-hover-highlight', Boolean(appKey && card.dataset.app === appKey));
     });
   }
+
+  const recentActions = createRecentActionsController({
+    onRemoveRecent: (doc) => {
+      if (suiteIndex.recents && Array.isArray(suiteIndex.recents[doc.app])) {
+        suiteIndex.recents[doc.app] = suiteIndex.recents[doc.app].filter((d) => d.path !== doc.path);
+      }
+    },
+    onChanged: () => {
+      renderSuiteLists();
+      if (allRecentsModalEl?.classList.contains('is-open')) {
+        setAllRecentsOpen(true);
+      }
+    },
+  });
 
   function createRecentRow(doc, onBeforeOpen) {
     const row = document.createElement('div');
@@ -290,33 +403,41 @@ async function initApp() {
 
     btn.append(info, meta);
 
-    const finderBtn = document.createElement('button');
-    finderBtn.type = 'button';
-    finderBtn.className = 'recent-doc-action-btn';
-    finderBtn.title = 'Show in Finder';
-    finderBtn.appendChild(createIconPlaceholder('folder-search', 'lucide-xs'));
-    finderBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      invoke('show_in_explorer', { path: doc.path }).catch(() => showToast('File not found on disk'));
-    });
-
-    row.append(btn, finderBtn);
+    row.append(btn, recentActions.createRowMenu(doc));
     row.addEventListener('mouseenter', () => setHoverHighlight(doc.app));
     row.addEventListener('mouseleave', () => setHoverHighlight(null));
     return row;
   }
 
+  const templateActions = createTemplateActionsController({
+    onTemplatesChanged: () => {
+      renderSuiteLists();
+      if (allTemplatesModalEl?.classList.contains('is-open')) {
+        setAllTemplatesOpen(true);
+      }
+    },
+    onOpenTemplate: (tpl) => {
+      if (allTemplatesModalEl?.classList.contains('is-open')) {
+        setAllTemplatesOpen(false);
+      }
+      launchTarget(tpl.app, { kind: 'new-template', template: tpl });
+    },
+  });
+
   function createTemplateCard(tpl, onBeforeSelect) {
-    const card = document.createElement('button');
-    card.type = 'button';
+    const card = document.createElement('div');
     card.className = 'recent-template-card';
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
 
     const thumb = document.createElement('div');
     thumb.className = 'recent-template-thumb';
     thumb.setAttribute('aria-hidden', 'true');
-    const appMark = document.createElement('span');
+    const appMark = document.createElement('img');
     appMark.className = 'brand-mark recent-template-app-mark';
-    appMark.textContent = tpl.app === 'boardflow' ? 'B' : 'W';
+    appMark.dataset.app = tpl.app;
+    appMark.src = APP_ICONS[tpl.app] || wordflowIcon;
+    appMark.alt = '';
     thumb.appendChild(appMark);
     if (tpl.app === 'boardflow') {
       const svg = createBoardTemplatePreviewSvg(tpl.shapes);
@@ -335,6 +456,9 @@ async function initApp() {
       thumb.appendChild(createIconPlaceholder('file-text', 'lucide-md'));
     }
 
+    const footerRow = document.createElement('div');
+    footerRow.className = 'recent-template-footer';
+
     const textWrap = document.createElement('span');
     textWrap.className = 'recent-template-text';
     const titleEl = document.createElement('span');
@@ -345,12 +469,22 @@ async function initApp() {
     descEl.textContent = tpl.desc || (tpl.app === 'boardflow' ? 'BoardFlow template' : 'WordFlow template');
     textWrap.append(titleEl, descEl);
 
-    card.append(thumb, textWrap);
+    footerRow.append(textWrap, templateActions.createCardMenu(tpl));
+    card.append(thumb, footerRow);
     card.addEventListener('mouseenter', () => setHoverHighlight(tpl.app));
     card.addEventListener('mouseleave', () => setHoverHighlight(null));
-    card.addEventListener('click', () => {
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('.recent-template-menu-wrap')) return;
       onBeforeSelect?.();
       launchTarget(tpl.app, { kind: 'new-template', template: tpl });
+    });
+    card.addEventListener('keydown', (event) => {
+      if (event.target.closest('.recent-template-menu-wrap')) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        onBeforeSelect?.();
+        launchTarget(tpl.app, { kind: 'new-template', template: tpl });
+      }
     });
     return card;
   }
@@ -418,10 +552,13 @@ async function initApp() {
     const templatesMoreRowEl = document.getElementById('templates-more-row');
     const templatesMoreBtnEl = document.getElementById('btn-more-templates');
 
-    const wfRecents = (suiteIndex.recents?.wordflow || []).map((d) => ({ ...d, app: 'wordflow' }));
-    const bfRecents = (suiteIndex.recents?.boardflow || []).map((d) => ({ ...d, app: 'boardflow' }));
-    const nfRecents = (suiteIndex.recents?.noteflow || []).map((d) => ({ ...d, app: 'noteflow' }));
-    let merged = [...wfRecents, ...bfRecents, ...nfRecents];
+    const storeWfRecents = getRecentDocuments('word');
+    const storeBfRecents = getRecentDocuments('board');
+    const wfSourceRecents = storeWfRecents.length > 0 ? storeWfRecents : (suiteIndex.recents?.wordflow || []);
+    const bfSourceRecents = storeBfRecents.length > 0 ? storeBfRecents : (suiteIndex.recents?.boardflow || []);
+    const wfRecents = wfSourceRecents.map((d) => ({ ...d, app: 'wordflow' }));
+    const bfRecents = bfSourceRecents.map((d) => ({ ...d, app: 'boardflow' }));
+    let merged = [...wfRecents, ...bfRecents];
     if (currentFilter !== 'all') {
       merged = merged.filter((item) => item.app === currentFilter);
     }
@@ -450,6 +587,7 @@ async function initApp() {
         list.setAttribute('role', 'list');
         merged.slice(0, 5).forEach((doc) => list.appendChild(createRecentRow(doc)));
         recentWrapEl.appendChild(list);
+        initIcons(recentWrapEl);
         if (recentsMoreRowEl && recentsMoreBtnEl) {
           recentsMoreRowEl.hidden = false;
           recentsMoreBtnEl.textContent = merged.length > 5 ? `More… (${merged.length})` : 'More…';
@@ -459,8 +597,12 @@ async function initApp() {
 
     if (templatesGridEl) {
       templatesGridEl.innerHTML = '';
-      const wfCustom = (suiteIndex.templates?.wordflow || []).map((t) => ({ ...t, app: 'wordflow' }));
-      const bfCustom = (suiteIndex.templates?.boardflow || []).map((t) => ({ ...t, app: 'boardflow' }));
+      const storeWf = getCustomTemplates('word');
+      const storeBf = getCustomTemplates('board');
+      const wfSource = storeWf.length > 0 ? storeWf : (suiteIndex.templates?.wordflow || []);
+      const bfSource = storeBf.length > 0 ? storeBf : (suiteIndex.templates?.boardflow || []);
+      const wfCustom = wfSource.map((t) => ({ ...t, app: 'wordflow', isCustom: true }));
+      const bfCustom = bfSource.map((t) => ({ ...t, app: 'boardflow', isCustom: true }));
       let allTemplates = [...STARTER_TEMPLATES, ...wfCustom, ...bfCustom];
       if (currentFilter !== 'all') {
         allTemplates = allTemplates.filter((t) => t.app === currentFilter);
@@ -469,6 +611,7 @@ async function initApp() {
       allTemplates.slice(0, 4).forEach((tpl) => {
         templatesGridEl.appendChild(createTemplateCard(tpl));
       });
+      initIcons(templatesGridEl);
       if (templatesMoreRowEl && templatesMoreBtnEl) {
         templatesMoreRowEl.hidden = allTemplates.length === 0;
         templatesMoreBtnEl.textContent =
@@ -630,6 +773,10 @@ async function initApp() {
   document.querySelectorAll('.app-card[data-app]').forEach((card) => {
     const toggle = () => {
       const appKey = card.dataset.app;
+      if (appKey === 'noteflow' || appKey === 'taskflow') {
+        launchTarget(appKey);
+        return;
+      }
       setFilter(currentFilter === appKey ? 'all' : appKey);
     };
     card.addEventListener('click', toggle);
@@ -683,6 +830,11 @@ async function initApp() {
     e.stopPropagation();
     closeAppCardMenus();
     quitTarget('noteflow');
+  });
+  document.getElementById('btn-quit-taskflow')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeAppCardMenus();
+    quitTarget('taskflow');
   });
 
   async function pickAndOpen(filters, forcedApp = null) {
@@ -802,9 +954,19 @@ async function initApp() {
     initIcons(banner);
   }
 
-  async function checkNoteFlowReminders() {
+  let remindersCheckInFlight = false;
+  let reminderFailures = 0;
+  let nextReminderCheckAt = 0;
+
+  async function checkNoteFlowReminders(force = false) {
+    if (remindersCheckInFlight) return;
+    const nowMs = Date.now();
+    if (!force && nowMs < nextReminderCheckAt) return;
+    remindersCheckInFlight = true;
     try {
       const rawList = await invoke('list_noteflow_notes');
+      reminderFailures = 0;
+      nextReminderCheckAt = Date.now() + 15000;
       const now = Date.now();
       for (const raw of rawList || []) {
         let note;
@@ -838,22 +1000,154 @@ async function initApp() {
         }).catch(() => {});
       }
     } catch {
-      // Ignore outside Tauri
+      reminderFailures = Math.min(reminderFailures + 1, 5);
+      const backoffMs = Math.min(300000, 60000 * Math.pow(2, reminderFailures - 1));
+      nextReminderCheckAt = Date.now() + backoffMs;
+    } finally {
+      remindersCheckInFlight = false;
     }
   }
 
+  const dismissedTaskKeys = new Set();
+
+  function syncTaskReminderBanners(dueItems) {
+    const stack = document.getElementById('reminder-banner-stack');
+    if (!stack) return;
+
+    const activeKeys = new Set(dueItems.map((item) => `${item.projectId}::${item.taskId}`));
+    stack.querySelectorAll('.reminder-banner[data-task-key]').forEach((el) => {
+      if (!activeKeys.has(el.dataset.taskKey)) {
+        el.remove();
+      }
+    });
+
+    for (const item of dueItems) {
+      const key = `${item.projectId}::${item.taskId}`;
+      if (dismissedTaskKeys.has(key)) continue;
+      const existing = Array.from(stack.querySelectorAll('.reminder-banner[data-task-key]')).some(
+        (el) => el.dataset.taskKey === key
+      );
+      if (existing) continue;
+
+      const banner = document.createElement('div');
+      banner.className = 'reminder-banner';
+      if (item.status === 'overdue') banner.classList.add('is-overdue');
+      banner.dataset.taskKey = key;
+
+      const info = document.createElement('div');
+      info.className = 'reminder-banner-info';
+
+      const iconWrap = document.createElement('span');
+      iconWrap.className = 'reminder-banner-icon';
+      iconWrap.appendChild(createIconPlaceholder('check-square', 'lucide-xs'));
+
+      const textWrap = document.createElement('div');
+      textWrap.className = 'reminder-banner-text';
+
+      const titleEl = document.createElement('span');
+      titleEl.className = 'reminder-banner-title';
+      titleEl.textContent =
+        item.status === 'overdue'
+          ? `TaskFlow Overdue: ${item.taskTitle}`
+          : `TaskFlow Due Today: ${item.taskTitle}`;
+
+      const timeEl = document.createElement('span');
+      timeEl.className = 'reminder-banner-time';
+      timeEl.textContent = `${item.projectTitle} • Due ${item.dueDate}`;
+
+      textWrap.append(titleEl, timeEl);
+      info.append(iconWrap, textWrap);
+
+      const actions = document.createElement('div');
+      actions.className = 'reminder-banner-actions';
+
+      const openBtn = document.createElement('button');
+      openBtn.type = 'button';
+      openBtn.className = 'reminder-banner-btn is-primary';
+      openBtn.textContent = 'Open Task';
+      openBtn.addEventListener('click', () => {
+        launchTarget('taskflow', {
+          kind: 'open-task',
+          projectId: item.projectId,
+          taskId: item.taskId,
+        });
+      });
+
+      const dismissBtn = document.createElement('button');
+      dismissBtn.type = 'button';
+      dismissBtn.className = 'reminder-banner-dismiss';
+      dismissBtn.title = 'Dismiss task reminder';
+      dismissBtn.setAttribute('aria-label', 'Dismiss task reminder');
+      dismissBtn.appendChild(createIconPlaceholder('x', 'lucide-xs'));
+      dismissBtn.addEventListener('click', () => {
+        dismissedTaskKeys.add(key);
+        banner.remove();
+        if (stack.children.length === 0) stack.hidden = true;
+      });
+
+      actions.append(openBtn, dismissBtn);
+      banner.append(info, actions);
+      stack.appendChild(banner);
+      initIcons(banner);
+    }
+
+    stack.hidden = stack.children.length === 0;
+  }
+
+  let taskRemindersInFlight = false;
+  async function checkTaskFlowReminders() {
+    if (taskRemindersInFlight) return;
+    taskRemindersInFlight = true;
+    try {
+      const rawList = await invoke('list_task_projects');
+      const parsed = [];
+      for (const raw of rawList || []) {
+        try {
+          parsed.push(JSON.parse(raw));
+        } catch {
+          // Ignore malformed project JSON
+        }
+      }
+      const dueItems = collectDueTasks(parsed);
+      syncTaskReminderBanners(dueItems);
+    } catch {
+      // Ignore outside Tauri
+    } finally {
+      taskRemindersInFlight = false;
+    }
+  }
+  refreshTaskRemindersOnActivate = checkTaskFlowReminders;
+
   setFilter(currentFilter);
   await refreshIndex();
-  await checkNoteFlowReminders();
+  await checkNoteFlowReminders(true);
+  await checkTaskFlowReminders();
 
   window.addEventListener('focus', () => {
     refreshIndex();
-    checkNoteFlowReminders();
+    checkNoteFlowReminders(true);
+    checkTaskFlowReminders();
   });
   window.setInterval(() => {
     if (document.hasFocus()) refreshRunningApps();
   }, 4000);
-  window.setInterval(checkNoteFlowReminders, 15000);
+  window.setInterval(() => {
+    checkNoteFlowReminders(false);
+    checkTaskFlowReminders();
+  }, 15000);
 }
 
-document.addEventListener('DOMContentLoaded', initApp);
+const SPLASH_MIN_DURATION_MS = 2000;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const startedAt = performance.now();
+  try {
+    await initApp();
+  } finally {
+    const remainingMs = SPLASH_MIN_DURATION_MS - (performance.now() - startedAt);
+    if (remainingMs > 0) {
+      await new Promise((resolve) => window.setTimeout(resolve, remainingMs));
+    }
+    invoke('close_splashscreen').catch(() => {});
+  }
+});

@@ -1,0 +1,2710 @@
+.app-tasks *,
+.app-tasks *::before,
+.app-tasks *::after {
+  box-sizing: border-box;
+}
+
+.app-tasks .hidden {
+  display: none !important;
+}
+
+.app-tasks #tf-app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--ui-bg);
+  color: var(--chrome-text);
+}
+
+/* Top Bar */
+.app-tasks .tf-topbar {
+  height: 52px;
+  min-height: 52px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--chrome-border);
+  background: var(--chrome-bg);
+}
+
+.app-tasks .tf-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.app-tasks .brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: block;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.app-tasks .brand-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--chrome-text);
+  margin-right: 2px;
+}
+
+.app-tasks .subtle-dash-btn {
+  opacity: 0.72;
+}
+
+.app-tasks .subtle-dash-btn:hover {
+  opacity: 1;
+}
+
+.app-tasks .tf-topbar-center {
+  flex: 1;
+  max-width: 440px;
+}
+
+.app-tasks .tf-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.app-tasks .tf-search-icon {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--chrome-muted);
+  pointer-events: none;
+}
+
+.app-tasks #tf-global-search-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 12px 0 30px;
+  border-radius: 8px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.app-tasks #tf-global-search-input:focus {
+  border-color: var(--accent);
+}
+
+.app-tasks .tf-search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 90;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  box-shadow: var(--paper-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-tasks .tf-search-hit {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-tasks .tf-search-hit:hover {
+  background: var(--chrome-hover);
+}
+
+.app-tasks .tf-search-hit-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-search-hit-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-tasks .tf-search-hit-title {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-tasks .tf-search-hit-sub {
+  font-size: 11px;
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-search-empty {
+  padding: 12px;
+  font-size: 12.5px;
+  color: var(--chrome-muted);
+  text-align: center;
+}
+
+.app-tasks .tf-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Shared Buttons & Inputs */
+.app-tasks .icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--chrome-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.app-tasks .icon-btn svg,
+.app-tasks .tf-mini-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.app-tasks .tf-mini-icon-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-mini-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.app-tasks .tf-mini-icon-btn:hover:not(:disabled) {
+  background: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+.app-tasks .tf-mini-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.app-tasks .icon-btn:hover {
+  background: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+.app-tasks .icon-btn.is-active {
+  background: var(--chrome-hover);
+  color: var(--accent);
+  border-color: var(--chrome-border);
+}
+
+.app-tasks .icon-btn.danger-hover:hover,
+.app-tasks .tf-mini-icon-btn.is-danger:hover {
+  color: #dc2626;
+}
+
+.app-tasks .btn-primary,
+.app-tasks .btn-primary-sm,
+.app-tasks .btn-secondary,
+.app-tasks .btn-ghost,
+.app-tasks .btn-danger {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.14s ease, border-color 0.14s ease;
+  white-space: nowrap;
+}
+
+.app-tasks .btn-primary svg,
+.app-tasks .btn-secondary svg,
+.app-tasks .btn-ghost svg {
+  width: 15px;
+  height: 15px;
+}
+
+.app-tasks .btn-primary,
+.app-tasks .btn-primary-sm {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.app-tasks .btn-primary-sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.app-tasks .btn-primary:hover,
+.app-tasks .btn-primary-sm:hover {
+  background: var(--accent-hover);
+}
+
+.app-tasks .btn-secondary {
+  background: var(--chrome-surface);
+  border-color: var(--chrome-border);
+  color: var(--chrome-text);
+}
+
+.app-tasks .btn-secondary:hover {
+  background: var(--chrome-hover);
+}
+
+.app-tasks .btn-ghost {
+  background: transparent;
+  color: var(--chrome-muted);
+  height: 28px;
+  padding: 0 8px;
+  font-size: 12.5px;
+}
+
+.app-tasks .btn-ghost:hover {
+  background: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+.app-tasks .btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.app-tasks .btn-danger:hover {
+  background: #b91c1c;
+}
+
+.app-tasks .tf-input,
+.app-tasks .tf-input-sm,
+.app-tasks .tf-select,
+.app-tasks .tf-date-input {
+  border-radius: 7px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 13px;
+  outline: none;
+}
+
+.app-tasks .tf-input,
+.app-tasks .tf-select,
+.app-tasks .tf-date-input {
+  height: 34px;
+  padding: 0 10px;
+  width: 100%;
+}
+
+.app-tasks .tf-input-sm {
+  height: 30px;
+  padding: 0 9px;
+  font-size: 12.5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.app-tasks .tf-input:focus,
+.app-tasks .tf-input-sm:focus,
+.app-tasks .tf-select:focus,
+.app-tasks .tf-date-input:focus {
+  border-color: var(--accent);
+}
+
+/* Workspace Body & Sidebar */
+.app-tasks .tf-workspace-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-tasks .tf-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  background: var(--chrome-bg);
+  border-right: 1px solid var(--chrome-border);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  transition: width 0.16s ease, padding 0.16s ease, opacity 0.16s ease;
+}
+
+.app-tasks .tf-sidebar.is-collapsed {
+  width: 0;
+  padding: 0;
+  border-right: none;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.app-tasks .tf-sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-tasks .tf-sidebar-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 2px;
+}
+
+.app-tasks .tf-sidebar-heading {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--chrome-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-tasks .tf-sidebar-add-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.app-tasks .tf-sidebar-add-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.app-tasks .tf-sidebar-add-btn:hover {
+  background: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+.app-tasks .tf-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-tasks .tf-sidebar-item {
+  width: 100%;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-tasks .tf-sidebar-item:hover {
+  background: var(--chrome-hover);
+}
+
+.app-tasks .tf-sidebar-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.app-tasks .tf-sidebar-item-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.app-tasks .tf-sidebar-item-left svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-sidebar-item-left span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-tasks .tf-sidebar-count {
+  font-size: 11px;
+  color: var(--chrome-muted);
+  background: var(--chrome-surface);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.app-tasks .tf-sidebar-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 4px;
+}
+
+.app-tasks .tf-sidebar-link-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.app-tasks .tf-sidebar-link-btn {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-tasks .tf-sidebar-link-btn:hover {
+  background: var(--chrome-hover);
+}
+
+.app-tasks .tf-sidebar-link-btn svg {
+  width: 13px;
+  height: 13px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-sidebar-link-btn span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-tasks .tf-sidebar-empty-hint {
+  font-size: 11.5px;
+  color: var(--chrome-muted);
+  padding: 4px 8px;
+}
+
+/* Main Content Area */
+.app-tasks .tf-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Dashboard View */
+.app-tasks .tf-dashboard-view {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.app-tasks .tf-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-tasks .tf-section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-tasks .tf-page-title,
+.app-tasks .tf-section-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.app-tasks .tf-section-title {
+  font-size: 15px;
+}
+
+.app-tasks .tf-section-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--chrome-muted);
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.app-tasks .tf-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.app-tasks .tf-project-card {
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.app-tasks .tf-project-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--paper-shadow);
+  transform: translateY(-1px);
+}
+
+.app-tasks .tf-project-card.is-completed {
+  opacity: 0.78;
+}
+
+.app-tasks .tf-project-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.app-tasks .tf-project-card-title-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.app-tasks .tf-project-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--chrome-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-tasks .tf-project-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.app-tasks .tf-card-icon-btn {
+  width: 26px;
+  height: 26px;
+}
+
+.app-tasks .tf-project-progress-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-tasks .tf-progress {
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  border: none;
+  background: var(--chrome-surface);
+  overflow: hidden;
+}
+
+.app-tasks .tf-progress::-webkit-progress-bar {
+  background: var(--chrome-surface);
+  border-radius: 999px;
+}
+
+.app-tasks .tf-progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.app-tasks .tf-progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.app-tasks .tf-progress.is-sm {
+  height: 5px;
+}
+
+.app-tasks .tf-project-progress-label {
+  font-size: 12px;
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-project-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.app-tasks .tf-meta-pill {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-meta-pill.is-overdue {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-text);
+}
+
+.app-tasks .tf-completed-section {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.app-tasks .tf-empty-state {
+  border: 1px dashed var(--chrome-border);
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: var(--chrome-bg);
+}
+
+.app-tasks .tf-empty-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.app-tasks .tf-empty-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--chrome-muted);
+}
+
+/* Workspace View */
+.app-tasks .tf-workspace-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-tasks .tf-workspace-header {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--chrome-border);
+  background: var(--chrome-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-workspace-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.app-tasks .tf-workspace-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-tasks .tf-workspace-stats {
+  font-size: 12px;
+  color: var(--chrome-muted);
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-subpage-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+}
+
+.app-tasks .tf-subpage-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.app-tasks .tf-subpage-tab svg {
+  width: 14px;
+  height: 14px;
+}
+
+.app-tasks .tf-subpage-tab.is-active {
+  background: var(--chrome-bg);
+  color: var(--chrome-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Board Filter Bar */
+.app-tasks .tf-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 20px 2px;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-filter-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 180px;
+  max-width: 260px;
+}
+
+.app-tasks .tf-filter-search-icon {
+  position: absolute;
+  left: 10px;
+  width: 13px;
+  height: 13px;
+  color: var(--chrome-muted);
+  pointer-events: none;
+}
+
+.app-tasks .tf-filter-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 10px 0 30px;
+  border-radius: 8px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-bg);
+  color: var(--chrome-text);
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 0.14s ease;
+}
+
+.app-tasks .tf-filter-input:focus {
+  border-color: var(--accent);
+}
+
+.app-tasks .tf-filter-dropdown {
+  position: relative;
+}
+
+.app-tasks .tf-filter-pill-btn {
+  appearance: none;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-bg);
+  color: var(--chrome-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.app-tasks .tf-filter-pill-btn:hover {
+  background: var(--chrome-hover);
+}
+
+.app-tasks .tf-filter-pill-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.app-tasks .tf-filter-chevron {
+  width: 13px;
+  height: 13px;
+  opacity: 0.7;
+}
+
+.app-tasks .tf-filter-popover {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  z-index: 75;
+  min-width: 158px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: 9px;
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  box-shadow: var(--paper-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-tasks .tf-filter-option {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 12.5px;
+  text-align: left;
+  padding: 6px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.app-tasks .tf-filter-option:hover {
+  background: var(--chrome-hover);
+}
+
+.app-tasks .tf-filter-option.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.app-tasks .tf-filter-clear-btn {
+  appearance: none;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--chrome-muted);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.app-tasks .tf-filter-clear-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.app-tasks .tf-filter-clear-btn:hover {
+  background: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+/* Kanban Board */
+.app-tasks .tf-kanban-board {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.app-tasks .tf-kanban-col {
+  width: 296px;
+  min-width: 296px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--tf-col-accent, #64748b) 6%, var(--chrome-bg));
+  border: 1px solid color-mix(in srgb, var(--tf-col-accent, #64748b) 18%, var(--chrome-border));
+  border-radius: 12px;
+  padding: 8px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.app-tasks .tf-kanban-col.tf-col-slate {
+  --tf-col-accent: #64748b;
+}
+
+.app-tasks .tf-kanban-col.tf-col-blue {
+  --tf-col-accent: #3b82f6;
+}
+
+.app-tasks .tf-kanban-col.tf-col-emerald {
+  --tf-col-accent: #10b981;
+}
+
+.app-tasks .tf-kanban-col.tf-col-amber {
+  --tf-col-accent: #f59e0b;
+}
+
+.app-tasks .tf-kanban-col.tf-col-rose {
+  --tf-col-accent: #f43f5e;
+}
+
+.app-tasks .tf-kanban-col.tf-col-violet {
+  --tf-col-accent: #8b5cf6;
+}
+
+.app-tasks .tf-kanban-col.is-over-wip {
+  border-color: rgba(239, 68, 68, 0.7);
+  background: color-mix(in srgb, #ef4444 12%, var(--chrome-bg));
+}
+
+.app-tasks .tf-kanban-col.is-drop-target {
+  background: color-mix(in srgb, var(--tf-col-accent, var(--accent)) 13%, var(--chrome-bg));
+  border-color: var(--tf-col-accent, var(--accent));
+  box-shadow: 0 0 0 1px var(--tf-col-accent, var(--accent));
+}
+
+.app-tasks .tf-kanban-col.is-minimized {
+  width: 46px;
+  min-width: 46px;
+  height: 100%;
+  align-items: center;
+  padding: 10px 4px;
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+}
+
+.app-tasks .tf-col-minimized-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+}
+
+.app-tasks .tf-col-minimized-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--chrome-text);
+  white-space: nowrap;
+}
+
+.app-tasks .tf-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 4px 10px;
+}
+
+.app-tasks .tf-col-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.app-tasks .tf-col-color-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: var(--tf-col-accent, #64748b);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tf-col-accent, #64748b) 22%, transparent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-col-title-input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 5px;
+  outline: none;
+}
+
+.app-tasks .tf-col-title-input:focus {
+  border-color: var(--accent);
+  background: var(--chrome-surface);
+}
+
+.app-tasks .tf-col-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--chrome-muted);
+  background: var(--chrome-surface);
+  padding: 1px 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-col-count.is-at-wip {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.app-tasks .tf-col-count.is-over-wip {
+  background: rgba(239, 68, 68, 0.16);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+html[data-theme="dark"] .app-tasks .tf-col-count.is-over-wip {
+  color: #fca5a5;
+}
+
+.app-tasks .tf-col-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.35;
+  transition: opacity 0.14s ease;
+}
+
+.app-tasks .tf-kanban-col:hover .tf-col-header-actions,
+.app-tasks .tf-kanban-col:focus-within .tf-col-header-actions {
+  opacity: 1;
+}
+
+.app-tasks .tf-col-sort-wrap {
+  position: relative;
+}
+
+.app-tasks .tf-col-sort-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 60;
+  min-width: 140px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  box-shadow: var(--paper-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-tasks .tf-col-sort-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 12px;
+  text-align: left;
+  padding: 5px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.app-tasks .tf-col-sort-item:hover {
+  background: var(--chrome-hover);
+}
+
+.app-tasks .tf-col-sort-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.app-tasks .tf-col-popover-divider {
+  height: 1px;
+  background: var(--chrome-border);
+  margin: 4px 2px;
+}
+
+.app-tasks .tf-col-popover-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--chrome-muted);
+  padding: 2px 6px;
+}
+
+.app-tasks .tf-col-wip-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 4px 4px;
+}
+
+.app-tasks .tf-col-wip-btn {
+  flex: 1;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-tasks .tf-col-wip-btn:hover {
+  background: var(--chrome-hover);
+}
+
+.app-tasks .tf-col-wip-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.app-tasks .tf-col-tasks {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2px 2px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.app-tasks .tf-task-card {
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+}
+
+.app-tasks #tf-app-shell.is-compact-cards .tf-task-card {
+  padding: 7px 9px;
+  gap: 5px;
+}
+
+.app-tasks #tf-app-shell.is-hide-tags .tf-task-tags-row {
+  display: none;
+}
+
+.app-tasks .tf-task-card:hover {
+  border-color: var(--tf-col-accent, var(--accent));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--tf-col-accent, var(--accent)) 18%, rgba(15, 23, 42, 0.08));
+}
+
+.app-tasks .tf-task-card.is-dragging {
+  opacity: 0.3;
+  border-style: dashed;
+  border-color: var(--tf-drop-accent, var(--tf-col-accent, var(--accent)));
+  box-shadow: 0 0 0 1px var(--tf-drop-accent, var(--tf-col-accent, var(--accent)));
+}
+
+@keyframes tfCardDropSettle {
+  0% {
+    opacity: 0.7;
+    transform: translateY(-5px) scale(1.025);
+    border-color: var(--tf-col-accent, var(--accent));
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1), 0 0 0 2px color-mix(in srgb, var(--tf-col-accent, var(--accent)) 32%, transparent);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(1px) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.app-tasks .tf-task-card.is-just-dropped {
+  animation: tfCardDropSettle 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.app-tasks .tf-task-card-ghost {
+  position: fixed;
+  left: var(--tf-drag-x, 0px);
+  top: var(--tf-drag-y, 0px);
+  width: var(--tf-drag-w, 278px);
+  z-index: 160;
+  pointer-events: none;
+  margin: 0;
+  opacity: 0.96;
+  transform: rotate(1.2deg) scale(1.02);
+  border-color: var(--tf-drop-accent, var(--tf-col-accent, var(--accent)));
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.24), 0 0 0 2px var(--tf-drop-accent, var(--tf-col-accent, var(--accent)));
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.app-tasks .tf-task-card.is-dragging[data-drop-color="slate"],
+.app-tasks .tf-task-card-ghost[data-drop-color="slate"] {
+  --tf-drop-accent: #64748b;
+}
+
+.app-tasks .tf-task-card.is-dragging[data-drop-color="blue"],
+.app-tasks .tf-task-card-ghost[data-drop-color="blue"] {
+  --tf-drop-accent: #3b82f6;
+}
+
+.app-tasks .tf-task-card.is-dragging[data-drop-color="emerald"],
+.app-tasks .tf-task-card-ghost[data-drop-color="emerald"] {
+  --tf-drop-accent: #10b981;
+}
+
+.app-tasks .tf-task-card.is-dragging[data-drop-color="amber"],
+.app-tasks .tf-task-card-ghost[data-drop-color="amber"] {
+  --tf-drop-accent: #f59e0b;
+}
+
+.app-tasks .tf-task-card.is-dragging[data-drop-color="rose"],
+.app-tasks .tf-task-card-ghost[data-drop-color="rose"] {
+  --tf-drop-accent: #f43f5e;
+}
+
+.app-tasks .tf-task-card.is-dragging[data-drop-color="violet"],
+.app-tasks .tf-task-card-ghost[data-drop-color="violet"] {
+  --tf-drop-accent: #8b5cf6;
+}
+
+.app-tasks.is-dragging-card,
+.app-tasks.is-dragging-card *,
+.app-tasks .tf-kanban-board.is-dragging-card,
+.app-tasks .tf-kanban-board.is-dragging-card * {
+  user-select: none;
+  cursor: grabbing !important;
+}
+
+.app-tasks .tf-task-card.is-drop-target {
+  box-shadow: 0 -2px 0 0 var(--tf-col-accent, var(--accent));
+}
+
+.app-tasks .tf-task-card.is-drop-after {
+  box-shadow: 0 2px 0 0 var(--tf-col-accent, var(--accent));
+}
+
+.app-tasks .tf-task-card.is-kbd-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.app-tasks .tf-task-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 20px;
+}
+
+.app-tasks .tf-task-card-hover-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.app-tasks .tf-task-card:hover .tf-task-card-hover-actions,
+.app-tasks .tf-task-card:focus-within .tf-task-card-hover-actions {
+  opacity: 1;
+}
+
+.app-tasks .tf-priority-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.app-tasks .tf-priority-low {
+  background: rgba(100, 116, 139, 0.16);
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-priority-medium {
+  background: rgba(59, 130, 246, 0.16);
+  color: #2563eb;
+}
+
+.app-tasks .tf-priority-high {
+  background: rgba(245, 158, 11, 0.2);
+  color: #d97706;
+}
+
+.app-tasks .tf-priority-urgent {
+  background: rgba(239, 68, 68, 0.18);
+  color: #dc2626;
+}
+
+html[data-theme="dark"] .app-tasks .tf-priority-medium {
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .app-tasks .tf-priority-high {
+  color: #fcd34d;
+}
+
+html[data-theme="dark"] .app-tasks .tf-priority-urgent {
+  color: #fca5a5;
+}
+
+.app-tasks .tf-task-card-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--chrome-text);
+  word-break: break-word;
+}
+
+.app-tasks .tf-task-card-cover {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-bg);
+}
+
+.app-tasks .tf-task-card-cover img {
+  display: block;
+  width: 100%;
+  max-height: 120px;
+  object-fit: cover;
+}
+
+.app-tasks .tf-task-card-snippet {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--chrome-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.app-tasks .tf-repeat-badge {
+  color: var(--accent);
+}
+
+.app-tasks .tf-task-checklist-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-tasks .tf-task-checklist-count {
+  font-size: 11px;
+  color: var(--chrome-muted);
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-task-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.app-tasks .tf-tag-chip {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.app-tasks .tf-task-card-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.app-tasks .tf-due-badge,
+.app-tasks .tf-card-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--chrome-bg);
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-due-badge svg,
+.app-tasks .tf-card-count-badge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.app-tasks .tf-due-badge.tf-due-today {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.app-tasks .tf-due-badge.tf-due-overdue {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+.app-tasks .tf-quick-add-form {
+  padding: 2px 2px 4px;
+}
+
+.app-tasks .tf-quick-add-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.app-tasks .tf-quick-add-input:hover,
+.app-tasks .tf-quick-add-input:focus {
+  background: var(--chrome-surface);
+  border-color: var(--chrome-border);
+}
+
+.app-tasks .tf-quick-add-input:focus {
+  border-color: var(--accent);
+}
+
+.app-tasks .tf-add-col-wrap {
+  width: 260px;
+  min-width: 260px;
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-add-col-btn {
+  width: 100%;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px dashed var(--chrome-border);
+  background: transparent;
+  color: var(--chrome-muted);
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.app-tasks .tf-add-col-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.app-tasks .tf-add-col-btn:hover {
+  border-color: var(--accent);
+  color: var(--chrome-text);
+}
+
+.app-tasks .tf-add-col-form {
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-tasks .tf-add-col-input {
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 13px;
+  outline: none;
+}
+
+.app-tasks .tf-add-col-input:focus {
+  border-color: var(--accent);
+}
+
+.app-tasks .tf-add-col-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Calendar View */
+.app-tasks .tf-calendar-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 20px;
+  min-height: 0;
+  overflow: hidden;
+  gap: 10px;
+}
+
+.app-tasks .tf-cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-tasks .tf-cal-month-label {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.app-tasks .tf-cal-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-tasks .tf-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--chrome-muted);
+  text-align: center;
+}
+
+.app-tasks .tf-calendar-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: minmax(90px, 1fr);
+  gap: 6px;
+  overflow-y: auto;
+}
+
+.app-tasks .tf-cal-cell {
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.app-tasks .tf-cal-cell:hover {
+  border-color: var(--accent);
+}
+
+.app-tasks .tf-cal-cell.is-muted {
+  opacity: 0.55;
+}
+
+.app-tasks .tf-cal-cell.is-today {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.app-tasks .tf-cal-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-tasks .tf-cal-day-num {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.app-tasks .tf-cal-add-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.app-tasks .tf-cal-add-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.app-tasks .tf-cal-cell:hover .tf-cal-add-btn {
+  opacity: 1;
+}
+
+.app-tasks .tf-cal-add-btn:hover {
+  background: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+.app-tasks .tf-cal-events {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-y: auto;
+}
+
+.app-tasks .tf-cal-event-pill {
+  appearance: none;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-align: left;
+  padding: 3px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.app-tasks .tf-cal-event-pill:hover {
+  border-color: var(--accent);
+}
+
+/* Modals */
+.app-tasks .tf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(15, 23, 42, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app-tasks .tf-task-modal {
+  width: min(980px, 95vw);
+  height: min(680px, 88vh);
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 12px;
+  box-shadow: var(--paper-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-tasks .tf-task-modal.is-fullscreen {
+  width: 96vw;
+  height: 92vh;
+}
+
+.app-tasks .tf-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+.app-tasks .tf-task-modal-title {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  font-size: 17px;
+  font-weight: 700;
+  outline: none;
+}
+
+.app-tasks .tf-modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.app-tasks .tf-task-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+}
+
+@media (max-width: 780px) {
+  .app-tasks .tf-task-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.app-tasks .tf-meta-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-tasks .tf-meta-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-due-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-tasks .tf-task-modal-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+}
+
+.app-tasks .tf-task-editor-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px 16px;
+  gap: 10px;
+  border-right: 1px solid var(--chrome-border);
+}
+
+.app-tasks .tf-desc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.app-tasks .tf-desc-tabs {
+  display: inline-flex;
+  gap: 3px;
+  padding: 2px;
+  background: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  border-radius: 7px;
+}
+
+.app-tasks .tf-desc-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.app-tasks .tf-desc-tab.is-active {
+  background: var(--chrome-bg);
+  color: var(--chrome-text);
+}
+
+.app-tasks .tf-md-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.app-tasks .tf-tool-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.app-tasks .tf-tool-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.app-tasks .tf-tool-btn:hover {
+  background: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+.app-tasks .tf-checklist-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-tasks .tf-checklist-bar .tf-progress {
+  flex: 1;
+}
+
+.app-tasks .tf-checklist-label {
+  font-size: 11.5px;
+  color: var(--chrome-muted);
+  white-space: nowrap;
+}
+
+.app-tasks .tf-task-desc-textarea {
+  flex: 1;
+  min-height: 180px;
+  resize: none;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+}
+
+.app-tasks .tf-task-desc-textarea:focus {
+  border-color: var(--accent);
+}
+
+.app-tasks .tf-task-desc-preview {
+  flex: 1;
+  min-height: 180px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--chrome-border);
+  background: var(--md-bg);
+  color: var(--md-text);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.app-tasks .tf-task-desc-preview p {
+  margin: 0 0 8px;
+}
+
+.app-tasks .tf-task-desc-preview ul,
+.app-tasks .tf-task-desc-preview ol {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.app-tasks .tf-md-check-item {
+  list-style: none;
+  margin-left: -18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.app-tasks .tf-md-check-item.is-checked {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+.app-tasks .tf-md-checkbox {
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+.app-tasks .tf-md-empty {
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-task-side-pane {
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-tasks .tf-side-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-tasks .tf-side-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-tasks .tf-side-block-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-task-tags-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.app-tasks .tf-tag-toggle {
+  appearance: none;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.app-tasks .tf-tag-toggle.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.app-tasks .tf-inline-add-row {
+  display: flex;
+  gap: 6px;
+}
+
+.app-tasks .tf-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-tasks .tf-attach-dropzone {
+  border: 1px dashed var(--chrome-border);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--chrome-muted);
+  background: var(--chrome-surface);
+}
+
+.app-tasks .tf-attach-dropzone.is-dragover {
+  border-color: var(--accent);
+  background: var(--drop-backdrop);
+  color: var(--chrome-text);
+}
+
+.app-tasks .tf-attachment-row,
+.app-tasks .tf-suite-link-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  border-radius: 7px;
+  padding: 4px 6px;
+}
+
+.app-tasks .tf-attachment-open,
+.app-tasks .tf-suite-link-open {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 4px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+
+.app-tasks .tf-attachment-open svg,
+.app-tasks .tf-suite-link-open svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-attachment-name,
+.app-tasks .tf-suite-link-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-tasks .tf-attachment-size {
+  font-size: 11px;
+  color: var(--chrome-muted);
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-suite-app-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-muted-hint {
+  font-size: 12px;
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-task-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--chrome-border);
+  background: var(--chrome-bg);
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-task-save-status {
+  font-size: 12px;
+  color: var(--chrome-muted);
+}
+
+/* Dialog Modals */
+.app-tasks .tf-dialog-modal {
+  width: min(520px, 92vw);
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 12px;
+  box-shadow: var(--paper-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-tasks .tf-dialog-modal.tf-dialog-sm {
+  width: min(400px, 92vw);
+}
+
+.app-tasks .tf-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+.app-tasks .tf-dialog-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.app-tasks .tf-dialog-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-tasks .tf-dialog-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--chrome-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.app-tasks .tf-field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-template-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.app-tasks .tf-template-option {
+  appearance: none;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  color: var(--chrome-text);
+  border-radius: 9px;
+  padding: 10px 12px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.app-tasks .tf-template-option.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.app-tasks .tf-template-option-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-tasks .tf-template-option-desc {
+  font-size: 11.5px;
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-picker-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.app-tasks .tf-picker-tab {
+  flex: 1;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  color: var(--chrome-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.app-tasks .tf-picker-tab.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.app-tasks .tf-picker-list {
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-tasks .tf-picker-item {
+  appearance: none;
+  border: 1px solid transparent;
+  background: var(--chrome-surface);
+  color: var(--chrome-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-tasks .tf-picker-item:hover {
+  border-color: var(--accent);
+}
+
+.app-tasks .tf-picker-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.app-tasks .tf-picker-item-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-tasks .tf-picker-item-title {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-tasks .tf-picker-item-meta {
+  font-size: 11.5px;
+  color: var(--chrome-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-tasks .tf-picker-empty {
+  padding: 18px 10px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--chrome-muted);
+}
+
+.app-tasks .tf-confirm-message {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.app-tasks .tf-import-note-preview {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-tasks .tf-import-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-tasks .tf-import-mode-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  cursor: pointer;
+}
+
+.app-tasks .tf-import-mode-card:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.app-tasks .tf-import-mode-card.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.app-tasks .tf-import-mode-card input {
+  margin-top: 2px;
+}
+
+.app-tasks .tf-import-mode-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-tasks .tf-import-mode-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-tasks .tf-import-mode-desc {
+  font-size: 11.5px;
+  color: var(--chrome-muted);
+}
+
+/* Settings Overlay (matches NoteFlow / FlowSuite standard) */
+.app-tasks .settings-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app-tasks .settings-drawer {
+  width: min(960px, 92vw);
+  height: min(640px, 86vh);
+  background: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 12px;
+  box-shadow: var(--paper-shadow);
+  display: flex;
+  overflow: hidden;
+}
+
+.app-tasks .settings-sidebar {
+  width: 220px;
+  background: var(--chrome-surface);
+  border-right: 1px solid var(--chrome-border);
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-tasks .settings-sidebar-header {
+  padding: 0 8px 6px;
+}
+
+.app-tasks .settings-sidebar-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.app-tasks .settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.app-tasks .settings-nav-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.app-tasks .settings-nav-item svg {
+  width: 15px;
+  height: 15px;
+}
+
+.app-tasks .settings-nav-item:hover {
+  background: var(--chrome-hover);
+}
+
+.app-tasks .settings-nav-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.app-tasks .settings-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-tasks .settings-content-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+.app-tasks .settings-heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.app-tasks .settings-sections {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px;
+}
+
+.app-tasks .settings-section {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.app-tasks .settings-section.is-active {
+  display: flex;
+}
+
+.app-tasks .setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--chrome-border);
+}
+
+.app-tasks .setting-row.setting-row-col {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.app-tasks .setting-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.app-tasks .setting-label {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.app-tasks .setting-desc {
+  font-size: 12px;
+  color: var(--chrome-muted);
+}
+
+.app-tasks .segmented-control {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+}
+
+.app-tasks .seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-muted);
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.app-tasks .seg-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.app-tasks .seg-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.app-tasks .switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.app-tasks .switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.app-tasks .switch-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--chrome-border);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.app-tasks .switch-slider::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.15s ease;
+}
+
+.app-tasks .switch input:checked + .switch-slider {
+  background: var(--accent);
+}
+
+.app-tasks .switch input:checked + .switch-slider::before {
+  transform: translateX(18px);
+}
+
+.app-tasks .setting-path-box {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.app-tasks .setting-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-tasks .tf-settings-cols-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-tasks .tf-settings-col-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-tasks .tf-settings-col-input {
+  flex: 1;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 12.5px;
+}
+
+.app-tasks .tf-settings-col-select {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 12.5px;
+}
+
+.app-tasks .tf-settings-col-wip {
+  width: 68px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--chrome-border);
+  background: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.app-tasks .tf-settings-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.app-tasks .tf-settings-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.app-tasks .settings-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--chrome-border);
+  display: flex;
+  justify-content: flex-end;
+}

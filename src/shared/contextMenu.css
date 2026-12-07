@@ -1,0 +1,231 @@
+/* Shared WordFlow-style Icon Context Menu */
+.editor-context-menu {
+  display: none;
+  position: fixed;
+  z-index: 120;
+  padding: 0.3rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.editor-context-menu.is-open {
+  display: flex;
+}
+
+.editor-context-menu .context-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.editor-context-menu .context-menu-row + .context-menu-row {
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--chrome-border);
+}
+
+.editor-context-menu .context-menu-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--chrome-text);
+  cursor: pointer;
+}
+
+.editor-context-menu .context-menu-icon-btn:hover:not(:disabled) {
+  background-color: var(--chrome-hover);
+}
+
+.editor-context-menu .context-menu-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.editor-context-menu .context-menu-icon-btn.is-danger:not(:disabled) {
+  color: #dc2626;
+}
+
+.editor-context-menu .context-menu-icon-btn.has-submenu {
+  width: auto;
+  min-width: 34px;
+  padding: 0 4px;
+  gap: 2px;
+}
+
+.editor-context-menu .context-menu-icon-btn.has-suggestions {
+  color: var(--accent);
+}
+
+.editor-context-menu .context-menu-submenu-caret {
+  width: 10px;
+  height: 10px;
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.editor-context-menu .context-menu-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 0.2rem;
+  background-color: var(--chrome-border);
+}
+
+.editor-context-menu .context-menu-font-row {
+  gap: 0.3rem;
+}
+
+.editor-context-menu .context-menu-select {
+  height: 26px;
+  padding: 0 0.35rem;
+  border: 1px solid var(--chrome-border);
+  border-radius: 5px;
+  background-color: var(--chrome-surface);
+  color: var(--chrome-text);
+  font-size: 0.78rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.editor-context-menu .context-menu-select:focus {
+  border-color: var(--accent);
+}
+
+.editor-context-menu .context-menu-select-font {
+  flex: 1 1 auto;
+  min-width: 130px;
+  max-width: 190px;
+}
+
+.editor-context-menu .context-menu-select-size {
+  flex: 0 0 auto;
+  min-width: 58px;
+}
+
+.editor-context-menu .context-menu-submenu-wrap {
+  position: relative;
+}
+
+.editor-context-menu .context-menu-submenu-popover,
+.editor-context-menu .context-menu-spelling-popover,
+.editor-context-menu .context-menu-color-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 150;
+  min-width: 175px;
+  padding: 0.35rem;
+  background-color: var(--chrome-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow: var(--paper-shadow);
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.editor-context-menu .context-menu-submenu-wrap.is-open .context-menu-submenu-popover,
+.editor-context-menu .context-menu-spelling-popover.is-open {
+  display: flex;
+}
+
+.editor-context-menu .context-menu-color-popover.is-open {
+  display: block;
+}
+
+.editor-context-menu .context-menu-submenu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.editor-context-menu .context-menu-popover-divider {
+  height: 1px;
+  margin: 0.2rem 0.25rem;
+  background-color: var(--chrome-border);
+}
+
+.editor-context-menu .context-menu-spelling-status {
+  padding: 0.35rem 0.5rem;
+  font-size: 0.76rem;
+  color: var(--chrome-muted);
+}
+
+.editor-context-menu .context-menu-spelling-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--chrome-text);
+  padding: 0.35rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.editor-context-menu .context-menu-spelling-item:hover {
+  background-color: var(--chrome-hover);
+}
+
+.editor-context-menu .context-menu-spelling-item.is-secondary {
+  border-top: 1px solid var(--chrome-border);
+  margin-top: 0.15rem;
+  padding-top: 0.45rem;
+  color: var(--accent);
+}
+
+.editor-context-menu .lucide-sm {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.editor-context-menu .context-menu-spelling-btn {
+  width: auto;
+  padding: 0 0.45rem;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.editor-context-menu .lucide-xs {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.editor-context-menu .context-menu-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 28px;
+  padding: 0;
+  margin-right: 0.1rem;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--chrome-muted);
+  cursor: grab;
+  flex-shrink: 0;
+}
+
+.editor-context-menu .context-menu-drag-handle:hover {
+  background-color: var(--chrome-hover);
+  color: var(--chrome-text);
+}
+
+.editor-context-menu .context-menu-drag-handle.is-dragging {
+  cursor: grabbing;
+}
